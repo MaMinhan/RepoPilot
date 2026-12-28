@@ -1,0 +1,325 @@
+{
+  "python": "3.12.13",
+  "httpx": "0.28.1",
+  "retrieval": {
+    "summary": {
+      "bm25": {
+        "recall@3": 1.0,
+        "mrr": 1.0,
+        "ndcg@3": 1.0
+      },
+      "bm25_exception": {
+        "recall@3": 1.0,
+        "mrr": 1.0,
+        "ndcg@3": 1.0
+      }
+    },
+    "rows": [
+      {
+        "case": "missing-module",
+        "method": "bm25",
+        "top": [
+          "ModuleNotFoundError",
+          "ImportError"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0,
+        "ndcg@3": 1.0
+      },
+      {
+        "case": "missing-module",
+        "method": "bm25_exception",
+        "top": [
+          "ModuleNotFoundError",
+          "ImportError"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0,
+        "ndcg@3": 1.0
+      },
+      {
+        "case": "invalid-json",
+        "method": "bm25",
+        "top": [
+          "JSONDecodeError",
+          "ImportError"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0,
+        "ndcg@3": 1.0
+      },
+      {
+        "case": "invalid-json",
+        "method": "bm25_exception",
+        "top": [
+          "JSONDecodeError",
+          "ImportError"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0,
+        "ndcg@3": 1.0
+      },
+      {
+        "case": "missing-key",
+        "method": "bm25",
+        "top": [
+          "KeyError"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0,
+        "ndcg@3": 1.0
+      },
+      {
+        "case": "missing-key",
+        "method": "bm25_exception",
+        "top": [
+          "KeyError"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0,
+        "ndcg@3": 1.0
+      },
+      {
+        "case": "missing-file",
+        "method": "bm25",
+        "top": [
+          "FileNotFoundError",
+          "ImportError"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0,
+        "ndcg@3": 1.0
+      },
+      {
+        "case": "missing-file",
+        "method": "bm25_exception",
+        "top": [
+          "FileNotFoundError",
+          "ImportError"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0,
+        "ndcg@3": 1.0
+      },
+      {
+        "case": "pool-timeout",
+        "method": "bm25",
+        "top": [
+          "PoolTimeout"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0,
+        "ndcg@3": 1.0
+      },
+      {
+        "case": "pool-timeout",
+        "method": "bm25_exception",
+        "top": [
+          "PoolTimeout"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0,
+        "ndcg@3": 1.0
+      }
+    ]
+  },
+  "symptoms": {
+    "summary": {
+      "bm25": {
+        "recall@3": 0.8,
+        "mrr": 0.7,
+        "ndcg@3": 0.7261859507142915
+      },
+      "bm25_exception": {
+        "recall@3": 0.8,
+        "mrr": 0.7,
+        "ndcg@3": 0.7261859507142915
+      }
+    },
+    "rows": [
+      {
+        "case": "missing-module",
+        "method": "bm25",
+        "top": [
+          "ModuleNotFoundError",
+          "ImportError"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0,
+        "ndcg@3": 1.0
+      },
+      {
+        "case": "missing-module",
+        "method": "bm25_exception",
+        "top": [
+          "ModuleNotFoundError",
+          "ImportError"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0,
+        "ndcg@3": 1.0
+      },
+      {
+        "case": "invalid-json",
+        "method": "bm25",
+        "top": [
+          "ImportError",
+          "JSONDecodeError"
+        ],
+        "recall@3": 1.0,
+        "rr": 0.5,
+        "ndcg@3": 0.6309297535714575
+      },
+      {
+        "case": "invalid-json",
+        "method": "bm25_exception",
+        "top": [
+          "ImportError",
+          "JSONDecodeError"
+        ],
+        "recall@3": 1.0,
+        "rr": 0.5,
+        "ndcg@3": 0.6309297535714575
+      },
+      {
+        "case": "missing-key",
+        "method": "bm25",
+        "top": [],
+        "recall@3": 0.0,
+        "rr": 0,
+        "ndcg@3": 0.0
+      },
+      {
+        "case": "missing-key",
+        "method": "bm25_exception",
+        "top": [],
+        "recall@3": 0.0,
+        "rr": 0,
+        "ndcg@3": 0.0
+      },
+      {
+        "case": "missing-file",
+        "method": "bm25",
+        "top": [
+          "FileNotFoundError",
+          "ImportError",
+          "JSONDecodeError"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0,
+        "ndcg@3": 1.0
+      },
+      {
+        "case": "missing-file",
+        "method": "bm25_exception",
+        "top": [
+          "FileNotFoundError",
+          "ImportError",
+          "JSONDecodeError"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0,
+        "ndcg@3": 1.0
+      },
+      {
+        "case": "pool-timeout",
+        "method": "bm25",
+        "top": [
+          "PoolTimeout",
+          "ConnectError",
+          "ConnectTimeout"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0,
+        "ndcg@3": 1.0
+      },
+      {
+        "case": "pool-timeout",
+        "method": "bm25_exception",
+        "top": [
+          "PoolTimeout",
+          "ConnectError",
+          "ConnectTimeout"
+        ],
+        "recall@3": 1.0,
+        "rr": 1.0,
+        "ndcg@3": 1.0
+      }
+    ]
+  },
+  "agent": {
+    "runs": 2,
+    "before": {
+      "fields": 20,
+      "supported_fields": 4,
+      "citations": 18,
+      "supported_citations": 4,
+      "faithfulness": 0.2,
+      "citation_support": 0.2222222222222222
+    },
+    "final": {
+      "fields": 20,
+      "supported_fields": 6,
+      "citations": 13,
+      "supported_citations": 6,
+      "faithfulness": 0.3,
+      "citation_support": 0.46153846153846156
+    },
+    "attempts": 2,
+    "passed": 0,
+    "revision_success": 0.0,
+    "seconds": {
+      "n": 1,
+      "mean": 85.18549870801507,
+      "p95": 85.18549870801507
+    },
+    "tokens": {
+      "n": 1,
+      "mean": 14101,
+      "p95": 14101
+    }
+  },
+  "tasks": [
+    {
+      "id": "b3a4c2d0-8d0c-47c5-96eb-c5c8b9f1f970",
+      "status": "needs_review",
+      "before": {
+        "fields": 10,
+        "supported_fields": 1,
+        "citations": 10,
+        "supported_citations": 1
+      },
+      "final": {
+        "fields": 10,
+        "supported_fields": 5,
+        "citations": 7,
+        "supported_citations": 5
+      },
+      "revised": true,
+      "tokens": 14101,
+      "seconds": 85.18549870801507
+    },
+    {
+      "id": "341e57fb-b95a-4665-9623-8c702a16fb26",
+      "status": "needs_review",
+      "before": {
+        "fields": 10,
+        "supported_fields": 3,
+        "citations": 8,
+        "supported_citations": 3
+      },
+      "final": {
+        "fields": 10,
+        "supported_fields": 1,
+        "citations": 6,
+        "supported_citations": 1
+      },
+      "revised": true,
+      "tokens": null,
+      "seconds": null
+    }
+  ],
+  "incomplete": [
+    "db900a3f-974d-4150-a9ea-d485d03bd1f7"
+  ]
+}

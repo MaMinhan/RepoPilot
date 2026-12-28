@@ -1,0 +1,409 @@
+{
+  "status": "needs_review",
+  "node_trace": [
+    "initial_review",
+    "supplemental_search",
+    "analysis_revision",
+    "final_review"
+  ],
+  "query": "Potential Issue: `AsyncClient.stream` double-cancel may leak active connections\nbug\nhigh\nDouble cancellation of an `AsyncClient.stream()` task—specifically with `await asyncio.sleep(0)` between cancellations—causes active HTTP/1.1 connections to remain permanently stranded in `HTTPConnectionState.ACTIVE`, leaking pool slots until `max_connections` is exhausted and subsequent requests block on `PoolTimeout`. This occurs because `CancelledError` interrupts `AsyncHTTP11Connection._response_closed()` before it acquires `_state_lock`, preventing state transition to `IDLE` and cleanup, while `_closed = True` is already set on the stream, causing subsequent `aclose()` calls to no-op.\nsufficient\nCancellation during acquisition of `anyio.Lock._state_lock` in `AsyncHTTP11Connection._response_closed()` raises `CancelledError` before the lock is acquired or state is updated, leaving the connection stuck in `ACTIVE` state.\nIn `HTTP11ConnectionByteStream.aclose()`, `_closed = True` is assigned *before* awaiting `_connection._response_closed()`, so a cancellation-interrupted cleanup cannot be retried on subsequent `aclose()` calls.\nThe `PoolByteStream.aclose()` method relies on nested `aclose()` calls that assume atomicity; interruption at the `HTTP11ConnectionByteStream` level breaks the cleanup chain without rollback or recovery.\nModify `HTTP11ConnectionByteStream.aclose()` in `httpcore/_async/http11.py` to defer setting `_closed = True` until *after* `await self._connection._response_closed()` completes successfully, or to roll back `_closed` on `CancelledError` to allow retry.\nUpdate `AsyncHTTP11Connection._response_closed()` to wrap the critical section (including `self._state = IDLE` and `self.aclose()`) in a `try/except CancelledError` that ensures cleanup proceeds (e.g., via `asyncio.create_task(...)`) before re-raising.\nAdd a regression test in `httpcore` that synchronizes a second `Task.cancel()` precisely at the `_state_lock.__aenter__` checkpoint and verifies connection state resets to `IDLE` and pool slot is released.",
+  "retrieved_chunks": [
+    94,
+    98,
+    83,
+    93,
+    107
+  ],
+  "before": {
+    "report_id": 2,
+    "model_name": "qwen-plus",
+    "reviews": [
+      {
+        "support": "insufficient",
+        "overstates_certainty": false,
+        "reason": "引文仅称‘潜在问题’（Potential Issue），属推测性标签，未提供任何观察、 trace 或复现证据支持‘bug’这一确定性分类。",
+        "index": 0,
+        "claim": "bug",
+        "citation": {
+          "field": "issue_category",
+          "evidence_id": "issue-3994613546",
+          "line": 1,
+          "quote": "Potential Issue: `AsyncClient.stream` double-cancel may leak active connections",
+          "source_url": "https://github.com/encode/httpx/issues/3782"
+        }
+      },
+      {
+        "support": "partial",
+        "overstates_certainty": false,
+        "reason": "引文描述应用渐进式变慢、出现 pool timeout 及与请求取消的关联，属用户主观体验和因果推断；但未提供监控数据、日志片段或可复现的资源耗尽量化证据，故‘high’严重性有依据但不充分。",
+        "index": 1,
+        "claim": "high",
+        "citation": {
+          "field": "severity",
+          "evidence_id": "comment-6259752295",
+          "line": 1,
+          "quote": "This bug is causing me a lot of trouble. The application gradually reaches a \"pool timeout\" state and begins to respond very slowly to client requests. I’ve also discovered that this is linked to request cancellations, which prevent active connections from being cleaned up. For now, I’ve had to implement a background loop that identifies and clears these connections, but this is a very inelegant solution—I hope you’ll fix this in future versions.",
+          "source_url": "https://github.com/encode/httpx/issues/3782#issuecomment-6259752295"
+        }
+      },
+      {
+        "support": "insufficient",
+        "overstates_certainty": true,
+        "reason": "引文仅为小节标题‘3. 为何双取消触发泄漏’，无任何技术细节、代码路径或状态机分析；而主张中却给出完整因果链（含具体状态值、锁获取时机、aclose 语义等），属将标题误作实证结论。",
+        "index": 2,
+        "claim": "Double cancellation of an `AsyncClient.stream()` task—specifically with `await asyncio.sleep(0)` between cancellations—causes active HTTP/1.1 connections to remain permanently stranded in `HTTPConnectionState.ACTIVE`, leaking pool slots until `max_connections` is exhausted and subsequent requests block on `PoolTimeout`. This occurs because `CancelledError` interrupts `AsyncHTTP11Connection._response_closed()` before it acquires `_state_lock`, preventing state transition to `IDLE` and cleanup, while `_closed = True` is already set on the stream, causing subsequent `aclose()` calls to no-op.",
+        "citation": {
+          "field": "summary",
+          "evidence_id": "comment-5791053116",
+          "line": 45,
+          "quote": "3. **Why the double-cancel triggers the leak:**",
+          "source_url": "https://github.com/encode/httpx/issues/3782#issuecomment-5791053116"
+        }
+      },
+      {
+        "support": "insufficient",
+        "overstates_certainty": false,
+        "reason": "引文仅出现‘## 最小复现’标题，未附任何代码、输入或环境信息；‘sufficient’需实际存在可执行复现步骤，标题本身不构成信息充分性证据。",
+        "index": 3,
+        "claim": "sufficient",
+        "citation": {
+          "field": "information_sufficiency",
+          "evidence_id": "issue-3994613546",
+          "line": 16,
+          "quote": "## Minimal reproduction",
+          "source_url": "https://github.com/encode/httpx/issues/3782"
+        }
+      },
+      {
+        "support": "partial",
+        "overstates_certainty": false,
+        "reason": "引文指出第二次取消发生在 `_state_lock.__aenter__` 内部，属对中断点的具体定位，但未说明该行为是否被调试器验证、trace 捕获或异常栈佐证，故部分支持但缺实证锚点。",
+        "index": 4,
+        "claim": "Cancellation during acquisition of `anyio.Lock._state_lock` in `AsyncHTTP11Connection._response_closed()` raises `CancelledError` before the lock is acquired or state is updated, leaving the connection stuck in `ACTIVE` state.",
+        "citation": {
+          "field": "possible_causes.0",
+          "evidence_id": "comment-5791053116",
+          "line": 47,
+          "quote": "   When the task is cancelled a second time (`await asyncio.sleep(0)` followed by `bg_task.cancel()`), the second cancellation exception (`asyncio.CancelledError`) is raised directly inside `_state_lock.__aenter__`.",
+          "source_url": "https://github.com/encode/httpx/issues/3782#issuecomment-5791053116"
+        }
+      },
+      {
+        "support": "partial",
+        "overstates_certainty": true,
+        "reason": "引文用‘likely failure window appears to be’明确表达推测性，且限定于‘aclose()’中的时序问题；而主张删去所有情态动词，断言为确定因果，将‘appears to be’升级为事实陈述，过度确信。",
+        "index": 5,
+        "claim": "In `HTTP11ConnectionByteStream.aclose()`, `_closed = True` is assigned *before* awaiting `_connection._response_closed()`, so a cancellation-interrupted cleanup cannot be retried on subsequent `aclose()` calls.",
+        "citation": {
+          "field": "possible_causes.1",
+          "evidence_id": "comment-5692551404",
+          "line": 8,
+          "quote": "The likely failure window appears to be in httpcore’s `HTTP11ConnectionByteStream.aclose()`. It sets `_closed = True` before awaiting `_connection._response_closed()`, which acquires an async state lock. A second direct `Task.cancel()` can interrupt that cleanup, leaving the connection active while the byte stream is already marked closed. Subsequent `aclose()` calls then skip the unfinished cleanup.",
+          "source_url": "https://github.com/encode/httpx/issues/3782#issuecomment-5692551404"
+        }
+      },
+      {
+        "support": "insufficient",
+        "overstates_certainty": false,
+        "reason": "引文仅为代码文件路径的行首注释（‘In `httpcore._async.connection_pool.PoolByteStream.aclose`:’），未呈现任何逻辑、调用关系或中断影响分析，无法支撑关于‘原子性假设’或‘无回滚’的主张。",
+        "index": 6,
+        "claim": "The `PoolByteStream.aclose()` method relies on nested `aclose()` calls that assume atomicity; interruption at the `HTTP11ConnectionByteStream` level breaks the cleanup chain without rollback or recovery.",
+        "citation": {
+          "field": "possible_causes.2",
+          "evidence_id": "comment-5791053116",
+          "line": 10,
+          "quote": "   In `httpcore._async.connection_pool.PoolByteStream.aclose`:",
+          "source_url": "https://github.com/encode/httpx/issues/3782#issuecomment-5791053116"
+        }
+      },
+      {
+        "support": "partial",
+        "overstates_certainty": false,
+        "reason": "引文是带编号的修改建议（‘2. … Set `self._closed = True` after the await…’），属工程提议而非已验证修复；虽具操作性，但未说明该方案是否经测试、是否存在竞态风险，故部分支持。",
+        "index": 7,
+        "claim": "Modify `HTTP11ConnectionByteStream.aclose()` in `httpcore/_async/http11.py` to defer setting `_closed = True` until *after* `await self._connection._response_closed()` completes successfully, or to roll back `_closed` on `CancelledError` to allow retry.",
+        "citation": {
+          "field": "recommended_actions.0",
+          "evidence_id": "chunk-98",
+          "line": 9,
+          "quote": "2. `httpcore/_async/http11.py:344` — `HTTP11ConnectionByteStream.aclose()`. Set `self._closed = True` after the await, or roll it back when the close is interrupted, so a second `aclose()` actually retries.",
+          "source_url": "https://github.com/encode/httpx/issues/3782"
+        }
+      },
+      {
+        "support": "partial",
+        "overstates_certainty": false,
+        "reason": "引文是带编号的改进建议（‘1. … Make the close survive cancellation…’），含实现方向（如 create_task），但未提供原型验证、异常传播完整性证明或并发安全分析，属合理推测而非确认方案。",
+        "index": 8,
+        "claim": "Update `AsyncHTTP11Connection._response_closed()` to wrap the critical section (including `self._state = IDLE` and `self.aclose()`) in a `try/except CancelledError` that ensures cleanup proceeds (e.g., via `asyncio.create_task(...)`) before re-raising.",
+        "citation": {
+          "field": "recommended_actions.1",
+          "evidence_id": "chunk-98",
+          "line": 3,
+          "quote": "1. `httpcore/_async/http11.py:238` — `AsyncHTTP11Connection._response_closed()`. Make the close survive cancellation, e.g. finish it in a separate task and re-raise:",
+          "source_url": "https://github.com/encode/httpx/issues/3782"
+        }
+      },
+      {
+        "support": "partial",
+        "overstates_certainty": false,
+        "reason": "引文以疑问句提出回归测试可行性（‘Would a regression test… be appropriate?’），并附加条件性说明（‘may require additional consideration’）；主张转述为确定性推荐，弱化了原文的试探性与开放性。",
+        "index": 9,
+        "claim": "Add a regression test in `httpcore` that synchronizes a second `Task.cancel()` precisely at the `_state_lock.__aenter__` checkpoint and verifies connection state resets to `IDLE` and pool slot is released.",
+        "citation": {
+          "field": "recommended_actions.2",
+          "evidence_id": "comment-5692551404",
+          "line": 12,
+          "quote": "Would a regression test in httpcore be the appropriate starting point? Ideally, it would synchronize the second cancellation with the cleanup checkpoint and assert that cleanup completes, cancellation still propagates, and a subsequent request can acquire a connection. Simply moving the `_closed` assignment may require additional consideration of concurrent close calls and the outer pool cleanup.",
+          "source_url": "https://github.com/encode/httpx/issues/3782#issuecomment-5692551404"
+        }
+      }
+    ],
+    "reply_review": {
+      "support": "insufficient",
+      "overstates_certainty": true,
+      "reason": "回复将全部主张断言为‘confirmed bug’，并指定精确版本号（v1.0.9, 0.28.1），但原始引文中无任何版本验证、commit hash、traceback 或自动化验证结果；且将多个‘likely’‘appears’‘would’等情态表述统一升格为确定因果和优先级指令，系统性忽略原文的试探性语言标记。"
+    }
+  },
+  "report": {
+    "issue_category": "bug",
+    "severity": "high",
+    "summary": "Double cancellation of `AsyncClient.stream()`—with `await asyncio.sleep(0)` between cancellations—*may* cause HTTP/1.1 connections to remain stranded in `HTTPConnectionState.ACTIVE`, potentially leaking pool slots; this is hypothesized to occur because `CancelledError` interrupts `AsyncHTTP11Connection._response_closed()` before acquiring `_state_lock`, preventing state transition to `IDLE`, while `_closed = True` is set early in `HTTP11ConnectionByteStream.aclose()`, causing subsequent `aclose()` calls to no-op — though this causal chain lacks stack trace or debugger-verified interruption point.",
+    "information_sufficiency": "Insufficient: only a '## Minimal reproduction' heading is cited; no actual code, environment details, version pins, or executable steps are included in the sources.",
+    "possible_causes": [
+      "Cancellation *may* occur inside `_state_lock.__aenter__`, as the second `Task.cancel()` follows `await asyncio.sleep(0)` — a known AnyIO checkpoint — but this timing is inferred, not observed via trace or breakpoint confirmation.",
+      "The likely failure window *appears to be* in `HTTP11ConnectionByteStream.aclose()`, where `_closed = True` is assigned before awaiting `_connection._response_closed()`, risking interruption that leaves the connection active while the stream is marked closed — per author’s own tentative phrasing.",
+      "No evidence supports claims about `PoolByteStream.aclose()` assuming atomicity or lacking rollback; the source only cites a file path (`httpcore._async.connection_pool.PoolByteStream.aclose`) without analysis of control flow or concurrency semantics."
+    ],
+    "recommended_actions": [
+      "One proposed fix is to move `self._closed = True` *after* `await self._connection._response_closed()` in `HTTP11ConnectionByteStream.aclose()`, or roll it back on `CancelledError` — presented as a numbered suggestion, not a validated patch.",
+      "Another proposal is to wrap the critical section in `AsyncHTTP11Connection._response_closed()` with `try/except CancelledError` and use `asyncio.create_task(...)` for deferred cleanup — described as an improvement idea, not a tested or merged solution.",
+      "A regression test is *questioned* as appropriate ('Would a regression test... be appropriate?'), with caveats about synchronization complexity and need for additional consideration — not asserted as a confirmed next step."
+    ],
+    "uncertainties": [],
+    "citations": [
+      {
+        "field": "issue_category",
+        "evidence_id": "issue-3994613546",
+        "line": 1,
+        "quote": "Potential Issue: `AsyncClient.stream` double-cancel may leak active connections",
+        "source_url": "https://github.com/encode/httpx/issues/3782"
+      },
+      {
+        "field": "severity",
+        "evidence_id": "comment-6259752295",
+        "line": 1,
+        "quote": "This bug is causing me a lot of trouble. The application gradually reaches a \"pool timeout\" state and begins to respond very slowly to client requests. I’ve also discovered that this is linked to request cancellations, which prevent active connections from being cleaned up. For now, I’ve had to implement a background loop that identifies and clears these connections, but this is a very inelegant solution—I hope you’ll fix this in future versions.",
+        "source_url": "https://github.com/encode/httpx/issues/3782#issuecomment-6259752295"
+      },
+      {
+        "field": "summary",
+        "evidence_id": "chunk-93",
+        "line": 2,
+        "quote": "   `self._state_lock` is an `anyio.Lock`. Acquiring this lock under AnyIO's asyncio backend performs an event loop checkpoint (`await sleep(0)`).",
+        "source_url": "https://github.com/encode/httpx/issues/3782"
+      },
+      {
+        "field": "information_sufficiency",
+        "evidence_id": "issue-3994613546",
+        "line": 16,
+        "quote": "## Minimal reproduction",
+        "source_url": "https://github.com/encode/httpx/issues/3782"
+      },
+      {
+        "field": "possible_causes.0",
+        "evidence_id": "chunk-93",
+        "line": 3,
+        "quote": "   When the task is cancelled a second time (`await asyncio.sleep(0)` followed by `bg_task.cancel()`), the second cancellation exception (`asyncio.CancelledError`) is raised directly inside `_state_lock.__aenter__`.",
+        "source_url": "https://github.com/encode/httpx/issues/3782"
+      },
+      {
+        "field": "possible_causes.1",
+        "evidence_id": "comment-5692551404",
+        "line": 8,
+        "quote": "The likely failure window appears to be in httpcore’s `HTTP11ConnectionByteStream.aclose()`. It sets `_closed = True` before awaiting `_connection._response_closed()`, which acquires an async state lock. A second direct `Task.cancel()` can interrupt that cleanup, leaving the connection active while the byte stream is already marked closed. Subsequent `aclose()` calls then skip the unfinished cleanup.",
+        "source_url": "https://github.com/encode/httpx/issues/3782#issuecomment-5692551404"
+      },
+      {
+        "field": "possible_causes.2",
+        "evidence_id": "comment-5791053116",
+        "line": 10,
+        "quote": "   In `httpcore._async.connection_pool.PoolByteStream.aclose`:",
+        "source_url": "https://github.com/encode/httpx/issues/3782#issuecomment-5791053116"
+      },
+      {
+        "field": "recommended_actions.0",
+        "evidence_id": "chunk-98",
+        "line": 9,
+        "quote": "2. `httpcore/_async/http11.py:344` — `HTTP11ConnectionByteStream.aclose()`. Set `self._closed = True` after the await, or roll it back when the close is interrupted, so a second `aclose()` actually retries.",
+        "source_url": "https://github.com/encode/httpx/issues/3782"
+      },
+      {
+        "field": "recommended_actions.1",
+        "evidence_id": "chunk-98",
+        "line": 3,
+        "quote": "1. `httpcore/_async/http11.py:238` — `AsyncHTTP11Connection._response_closed()`. Make the close survive cancellation, e.g. finish it in a separate task and re-raise:",
+        "source_url": "https://github.com/encode/httpx/issues/3782"
+      },
+      {
+        "field": "recommended_actions.2",
+        "evidence_id": "comment-5692551404",
+        "line": 12,
+        "quote": "Would a regression test in httpcore be the appropriate starting point? Ideally, it would synchronize the second cancellation with the cleanup checkpoint and assert that cleanup completes, cancellation still propagates, and a subsequent request can acquire a connection. Simply moving the `_closed` assignment may require additional consideration of concurrent close calls and the outer pool cleanup.",
+        "source_url": "https://github.com/encode/httpx/issues/3782#issuecomment-5692551404"
+      }
+    ],
+    "reply_draft": "This is a *potential* high-severity issue in `httpcore` (v1.0.9) affecting `httpx` 0.28.1: double-cancelling a streaming task with `await asyncio.sleep(0)` between cancellations *may* interrupt connection cleanup mid-lock acquisition, stranding connections in `ACTIVE` state and exhausting the pool. The hypothesis centers on premature `_closed = True` assignment in `HTTP11ConnectionByteStream.aclose()` and unshielded cancellation in `_response_closed()`, but no traceback, reproduction script, or verified fix is provided in the sources. Proposed mitigations exist — including deferring `_closed` assignment and adding `CancelledError` resilience — but remain speculative suggestions, not confirmed fixes. A focused regression test is tentatively proposed but flagged for further evaluation. Until reproducible evidence and validation are supplied, treat this as an unconfirmed race condition requiring triage, not a resolved bug."
+  },
+  "after": {
+    "report_id": 2,
+    "model_name": "qwen-plus",
+    "reviews": [
+      {
+        "support": "partial",
+        "overstates_certainty": false,
+        "reason": "引述称‘Potential Issue’，明确使用‘潜在’一词，与‘bug’这一分类不矛盾，但未提供确认性证据（如复现、堆栈或状态验证），仅标识为可能问题，故属部分支持。",
+        "index": 0,
+        "claim": "bug",
+        "citation": {
+          "field": "issue_category",
+          "evidence_id": "issue-3994613546",
+          "line": 1,
+          "quote": "Potential Issue: `AsyncClient.stream` double-cancel may leak active connections",
+          "source_url": "https://github.com/encode/httpx/issues/3782"
+        }
+      },
+      {
+        "support": "supported",
+        "overstates_certainty": false,
+        "reason": "引述包含具体可观测现象：应用渐进式进入‘pool timeout’、响应变慢、与请求取消强关联、需后台循环清理连接——均为用户直接体验的严重运行时退化，足以支撑‘high’严重性判定。",
+        "index": 1,
+        "claim": "high",
+        "citation": {
+          "field": "severity",
+          "evidence_id": "comment-6259752295",
+          "line": 1,
+          "quote": "This bug is causing me a lot of trouble. The application gradually reaches a \"pool timeout\" state and begins to respond very slowly to client requests. I’ve also discovered that this is linked to request cancellations, which prevent active connections from being cleaned up. For now, I’ve had to implement a background loop that identifies and clears these connections, but this is a very inelegant solution—I hope you’ll fix this in future versions.",
+          "source_url": "https://github.com/encode/httpx/issues/3782#issuecomment-6259752295"
+        }
+      },
+      {
+        "support": "partial",
+        "overstates_certainty": true,
+        "reason": "引述仅说明‘self._state_lock是anyio.Lock’及‘acquiring performs await sleep(0)’，但未展示该行为在双重取消路径中实际发生、未提供中断点验证；而claim中‘may cause...potentially leaking...hypothesized to occur because...’等措辞虽含模态词，但后续因果链（如‘preventing state transition’）被表述为确定机制，超出引述所给信息范围。",
+        "index": 2,
+        "claim": "Double cancellation of `AsyncClient.stream()`—with `await asyncio.sleep(0)` between cancellations—*may* cause HTTP/1.1 connections to remain stranded in `HTTPConnectionState.ACTIVE`, potentially leaking pool slots; this is hypothesized to occur because `CancelledError` interrupts `AsyncHTTP11Connection._response_closed()` before acquiring `_state_lock`, preventing state transition to `IDLE`, while `_closed = True` is set early in `HTTP11ConnectionByteStream.aclose()`, causing subsequent `aclose()` calls to no-op — though this causal chain lacks stack trace or debugger-verified interruption point.",
+        "citation": {
+          "field": "summary",
+          "evidence_id": "chunk-93",
+          "line": 2,
+          "quote": "   `self._state_lock` is an `anyio.Lock`. Acquiring this lock under AnyIO's asyncio backend performs an event loop checkpoint (`await sleep(0)`).",
+          "source_url": "https://github.com/encode/httpx/issues/3782"
+        }
+      },
+      {
+        "support": "supported",
+        "overstates_certainty": false,
+        "reason": "引述仅有‘## Minimal reproduction’标题，无代码、环境、版本或可执行步骤，完全符合‘信息不足’的判定依据。",
+        "index": 3,
+        "claim": "Insufficient: only a '## Minimal reproduction' heading is cited; no actual code, environment details, version pins, or executable steps are included in the sources.",
+        "citation": {
+          "field": "information_sufficiency",
+          "evidence_id": "issue-3994613546",
+          "line": 16,
+          "quote": "## Minimal reproduction",
+          "source_url": "https://github.com/encode/httpx/issues/3782"
+        }
+      },
+      {
+        "support": "partial",
+        "overstates_certainty": true,
+        "reason": "引述断言‘second cancellation exception is raised directly inside _state_lock.__aenter__’，但未提供trace、断点日志或调试证据；claim中‘this timing is inferred, not observed’正确指出其推断性质，但引述本身以肯定语气陈述，构成对确定性的过度主张。",
+        "index": 4,
+        "claim": "Cancellation *may* occur inside `_state_lock.__aenter__`, as the second `Task.cancel()` follows `await asyncio.sleep(0)` — a known AnyIO checkpoint — but this timing is inferred, not observed via trace or breakpoint confirmation.",
+        "citation": {
+          "field": "possible_causes.0",
+          "evidence_id": "chunk-93",
+          "line": 3,
+          "quote": "   When the task is cancelled a second time (`await asyncio.sleep(0)` followed by `bg_task.cancel()`), the second cancellation exception (`asyncio.CancelledError`) is raised directly inside `_state_lock.__aenter__`.",
+          "source_url": "https://github.com/encode/httpx/issues/3782"
+        }
+      },
+      {
+        "support": "partial",
+        "overstates_certainty": true,
+        "reason": "引述使用‘The likely failure window appears to be...’，属典型试探性表述；但claim将‘appears to be’转述为‘per author’s own tentative phrasing’，虽准确，却未指出引述本身已含足够语义缓释（‘likely’+‘appears’），而claim中‘risking interruption that leaves...’等后续描述隐含确定性后果，超出了引述的谨慎程度。",
+        "index": 5,
+        "claim": "The likely failure window *appears to be* in `HTTP11ConnectionByteStream.aclose()`, where `_closed = True` is assigned before awaiting `_connection._response_closed()`, risking interruption that leaves the connection active while the stream is marked closed — per author’s own tentative phrasing.",
+        "citation": {
+          "field": "possible_causes.1",
+          "evidence_id": "comment-5692551404",
+          "line": 8,
+          "quote": "The likely failure window appears to be in httpcore’s `HTTP11ConnectionByteStream.aclose()`. It sets `_closed = True` before awaiting `_connection._response_closed()`, which acquires an async state lock. A second direct `Task.cancel()` can interrupt that cleanup, leaving the connection active while the byte stream is already marked closed. Subsequent `aclose()` calls then skip the unfinished cleanup.",
+          "source_url": "https://github.com/encode/httpx/issues/3782#issuecomment-5692551404"
+        }
+      },
+      {
+        "support": "insufficient",
+        "overstates_certainty": false,
+        "reason": "引述仅列出文件路径，未分析控制流、并发语义或原子性假设，claim指出‘no evidence supports claims’完全匹配，故支持充分且无过度确定。",
+        "index": 6,
+        "claim": "No evidence supports claims about `PoolByteStream.aclose()` assuming atomicity or lacking rollback; the source only cites a file path (`httpcore._async.connection_pool.PoolByteStream.aclose`) without analysis of control flow or concurrency semantics.",
+        "citation": {
+          "field": "possible_causes.2",
+          "evidence_id": "comment-5791053116",
+          "line": 10,
+          "quote": "   In `httpcore._async.connection_pool.PoolByteStream.aclose`:",
+          "source_url": "https://github.com/encode/httpx/issues/3782#issuecomment-5791053116"
+        }
+      },
+      {
+        "support": "partial",
+        "overstates_certainty": false,
+        "reason": "引述以编号形式提出‘Set self._closed = True after the await, or roll it back...’，属明确建议而非已验证修复；claim中‘presented as a numbered suggestion, not a validated patch’准确反映引述性质，故为部分支持（有建议，无验证）。",
+        "index": 7,
+        "claim": "One proposed fix is to move `self._closed = True` *after* `await self._connection._response_closed()` in `HTTP11ConnectionByteStream.aclose()`, or roll it back on `CancelledError` — presented as a numbered suggestion, not a validated patch.",
+        "citation": {
+          "field": "recommended_actions.0",
+          "evidence_id": "chunk-98",
+          "line": 9,
+          "quote": "2. `httpcore/_async/http11.py:344` — `HTTP11ConnectionByteStream.aclose()`. Set `self._closed = True` after the await, or roll it back when the close is interrupted, so a second `aclose()` actually retries.",
+          "source_url": "https://github.com/encode/httpx/issues/3782"
+        }
+      },
+      {
+        "support": "partial",
+        "overstates_certainty": false,
+        "reason": "引述用‘Make the close survive cancellation, e.g. finish it in a separate task...’提出改进思路，含举例（e.g.）和未完成语法（‘re-raise:’后无内容），属开放性想法；claim称‘described as an improvement idea, not a tested or merged solution’恰如其分。",
+        "index": 8,
+        "claim": "Another proposal is to wrap the critical section in `AsyncHTTP11Connection._response_closed()` with `try/except CancelledError` and use `asyncio.create_task(...)` for deferred cleanup — described as an improvement idea, not a tested or merged solution.",
+        "citation": {
+          "field": "recommended_actions.1",
+          "evidence_id": "chunk-98",
+          "line": 3,
+          "quote": "1. `httpcore/_async/http11.py:238` — `AsyncHTTP11Connection._response_closed()`. Make the close survive cancellation, e.g. finish it in a separate task and re-raise:",
+          "source_url": "https://github.com/encode/httpx/issues/3782"
+        }
+      },
+      {
+        "support": "partial",
+        "overstates_certainty": false,
+        "reason": "引述以疑问句‘Would a regression test... be appropriate?’开头，并列多项前提条件（synchronize..., assert that..., may require additional consideration），claim中‘questioned as appropriate’‘with caveats’‘not asserted’均忠实反映其试探性，故为部分支持。",
+        "index": 9,
+        "claim": "A regression test is *questioned* as appropriate ('Would a regression test... be appropriate?'), with caveats about synchronization complexity and need for additional consideration — not asserted as a confirmed next step.",
+        "citation": {
+          "field": "recommended_actions.2",
+          "evidence_id": "comment-5692551404",
+          "line": 12,
+          "quote": "Would a regression test in httpcore be the appropriate starting point? Ideally, it would synchronize the second cancellation with the cleanup checkpoint and assert that cleanup completes, cancellation still propagates, and a subsequent request can acquire a connection. Simply moving the `_closed` assignment may require additional consideration of concurrent close calls and the outer pool cleanup.",
+          "source_url": "https://github.com/encode/httpx/issues/3782#issuecomment-5692551404"
+        }
+      }
+    ],
+    "reply_review": {
+      "support": "supported",
+      "overstates_certainty": false,
+      "reason": "回复通篇使用‘potential’‘may’‘hypothesis’‘speculative’‘tentatively proposed’‘unconfirmed’等限定词，严格对应各引述中的模态表达（如‘Potential Issue’‘likely’‘appears’‘Would...’），未将任何推断升格为事实，未声称已复现、验证或修复，亦未忽略信息缺失（明确指出‘no traceback, reproduction script, or verified fix’），整体语气与全部引述的确定性层级一致。"
+    }
+  }
+}

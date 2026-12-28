@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RepoPilot 诊断报告</title>
+<style>
+:root{font-family:Inter,"PingFang SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:#172e29;background:#f3f4ee}
+body{margin:0;font-size:14px;line-height:1.65}
+main{max-width:780px;margin:24px auto;padding:34px;background:#fff}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #214b3b;padding-bottom:12px}
+h1{font-size:28px;margin:0}h2{font-size:20px}h3{font-size:15px;margin-bottom:3px}
+h1,h2,h3{break-after:avoid}
+p,li,blockquote{white-space:pre-wrap;overflow-wrap:anywhere}
+p{margin:4px 0 10px}
+button{background:#214b3b;color:white;border:0;border-radius:6px;padding:8px 13px;font:inherit}
+.meta,.source{color:#425c50;font-size:12px;overflow-wrap:anywhere}
+.citation{break-inside:avoid;margin:0 0 12px}
+blockquote{margin:3px 0 3px 0;padding-left:10px;border-left:2px solid #759b82}
+a{color:#214b3b}
+@page{size:A4;margin:17mm}
+@media print{:root,body,main{background:#fff;margin:0;padding:0}button{display:none}main{max-width:none}}
+</style>
+</head>
+<body><main>
+<header><h1>RepoPilot 诊断报告</h1><button id="savePdf" disabled>保存为 PDF</button></header>
+<p id="printStatus" class="meta" role="status">正在加载报告…</p>
+<div id="printReport"></div>
+</main>
+<script src="/ui/report-format.js"></script>
+<script src="/ui/report-print.js"></script>
+</body></html>

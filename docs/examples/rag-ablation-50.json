@@ -1,0 +1,2727 @@
+{
+  "queries": 50,
+  "chunks": 155,
+  "embedding": "text-embedding-v3",
+  "dimensions": 1024,
+  "reranker": "qwen3-rerank",
+  "sha256": "f135e5d2bdb4adeb0bbf5318c329827c543238dbc12358647a048893de7eae00",
+  "summary": {
+    "bm25": {
+      "recall@1": 0.84,
+      "ndcg@1": 0.84,
+      "recall@3": 0.88,
+      "ndcg@3": 0.8652371901428583,
+      "recall@5": 0.96,
+      "ndcg@5": 0.8988148397719528,
+      "recall@10": 0.98,
+      "ndcg@10": 0.9045961362983105,
+      "mrr@10": 0.881
+    },
+    "vector": {
+      "recall@1": 0.76,
+      "ndcg@1": 0.76,
+      "recall@3": 0.9,
+      "ndcg@3": 0.8457115704285749,
+      "recall@5": 0.94,
+      "ndcg@5": 0.8620621577347336,
+      "recall@10": 0.96,
+      "ndcg@10": 0.869186301476894,
+      "mrr@10": 0.839
+    },
+    "hybrid": {
+      "recall@1": 0.84,
+      "ndcg@1": 0.84,
+      "recall@3": 0.88,
+      "ndcg@3": 0.8652371901428583,
+      "recall@5": 0.96,
+      "ndcg@5": 0.8988148397719528,
+      "recall@10": 0.98,
+      "ndcg@10": 0.9045961362983105,
+      "mrr@10": 0.881
+    },
+    "rerank": {
+      "recall@1": 0.88,
+      "ndcg@1": 0.88,
+      "recall@3": 1.0,
+      "ndcg@3": 0.9557115704285749,
+      "recall@5": 1.0,
+      "ndcg@5": 0.9557115704285749,
+      "recall@10": 1.0,
+      "ndcg@10": 0.9557115704285749,
+      "mrr@10": 0.94
+    }
+  },
+  "rows": [
+    {
+      "case": "missing-module",
+      "target": "ModuleNotFoundError",
+      "rankings": {
+        "bm25": [
+          "ModuleNotFoundError",
+          "configparser.MissingSectionHeaderError",
+          "subprocess.SubprocessError",
+          "UnboundLocalError",
+          "tarfile.ReadError",
+          "ImportWarning",
+          "sqlite3.InterfaceError",
+          "sqlite3.Warning",
+          "ImportError",
+          "ReferenceError"
+        ],
+        "vector": [
+          "configparser.NoOptionError",
+          "ModuleNotFoundError",
+          "ResourceWarning",
+          "ImportWarning",
+          "DeprecationWarning",
+          "httpx.ReadError",
+          "configparser.NoSectionError",
+          "httpx.ConnectError",
+          "sqlite3.NotSupportedError",
+          "RuntimeWarning"
+        ],
+        "hybrid": [
+          "ModuleNotFoundError",
+          "configparser.MissingSectionHeaderError",
+          "subprocess.SubprocessError",
+          "UnboundLocalError",
+          "tarfile.ReadError",
+          "ImportWarning",
+          "sqlite3.InterfaceError",
+          "sqlite3.Warning",
+          "ImportError",
+          "ReferenceError"
+        ],
+        "rerank": [
+          "ImportError",
+          "ModuleNotFoundError",
+          "ImportWarning",
+          "subprocess.SubprocessError",
+          "DeprecationWarning",
+          "httpx.ConnectError",
+          "configparser.NoOptionError",
+          "configparser.MissingSectionHeaderError",
+          "configparser.NoSectionError",
+          "RuntimeWarning"
+        ]
+      }
+    },
+    {
+      "case": "invalid-json",
+      "target": "json.JSONDecodeError",
+      "rankings": {
+        "bm25": [
+          "json.JSONDecodeError",
+          "SyntaxError",
+          "argparse.ArgumentTypeError",
+          "ImportError",
+          "NameError",
+          "configparser.DuplicateSectionError",
+          "tarfile.ExtractError",
+          "httpx.CookieConflict",
+          "AttributeError",
+          "httpx.StreamError"
+        ],
+        "vector": [
+          "json.JSONDecodeError",
+          "configparser.ParsingError",
+          "configparser.DuplicateOptionError",
+          "ImportError",
+          "httpx.DecodingError",
+          "UnicodeDecodeError",
+          "httpx.ReadError",
+          "configparser.MissingSectionHeaderError",
+          "tarfile.CompressionError",
+          "configparser.DuplicateSectionError"
+        ],
+        "hybrid": [
+          "json.JSONDecodeError",
+          "SyntaxError",
+          "argparse.ArgumentTypeError",
+          "ImportError",
+          "NameError",
+          "configparser.DuplicateSectionError",
+          "tarfile.ExtractError",
+          "httpx.CookieConflict",
+          "AttributeError",
+          "httpx.StreamError"
+        ],
+        "rerank": [
+          "json.JSONDecodeError",
+          "configparser.ParsingError",
+          "configparser.DuplicateOptionError",
+          "configparser.MissingSectionHeaderError",
+          "SyntaxError",
+          "httpx.DecodingError",
+          "argparse.ArgumentTypeError",
+          "UnicodeDecodeError",
+          "configparser.DuplicateSectionError",
+          "httpx.ReadError"
+        ]
+      }
+    },
+    {
+      "case": "missing-key",
+      "target": "KeyError",
+      "rankings": {
+        "bm25": [
+          "KeyError",
+          "LookupError",
+          "httpx.TransportError",
+          "sqlite3.ProgrammingError",
+          "sqlite3.InterfaceError",
+          "sqlite3.NotSupportedError",
+          "SystemError"
+        ],
+        "vector": [
+          "KeyError",
+          "httpx.ReadError",
+          "httpx.ConnectError",
+          "sqlite3.InterfaceError",
+          "sqlite3.ProgrammingError",
+          "sqlite3.NotSupportedError",
+          "BufferError",
+          "LookupError",
+          "UserWarning",
+          "WindowsError"
+        ],
+        "hybrid": [
+          "KeyError",
+          "LookupError",
+          "httpx.TransportError",
+          "sqlite3.ProgrammingError",
+          "sqlite3.InterfaceError",
+          "sqlite3.NotSupportedError",
+          "SystemError",
+          "httpx.ReadError",
+          "httpx.ConnectError",
+          "BufferError"
+        ],
+        "rerank": [
+          "KeyError",
+          "httpx.ReadError",
+          "httpx.TransportError",
+          "LookupError",
+          "sqlite3.ProgrammingError",
+          "httpx.ConnectError",
+          "SystemError",
+          "sqlite3.InterfaceError",
+          "WindowsError",
+          "sqlite3.NotSupportedError"
+        ]
+      }
+    },
+    {
+      "case": "missing-file",
+      "target": "FileNotFoundError",
+      "rankings": {
+        "bm25": [
+          "FileNotFoundError",
+          "IsADirectoryError",
+          "NotADirectoryError",
+          "FileExistsError",
+          "json.JSONDecodeError",
+          "configparser.MissingSectionHeaderError",
+          "OSError",
+          "tarfile.SpecialFileError",
+          "tarfile.ExtractError",
+          "asyncio.SendfileNotAvailableError"
+        ],
+        "vector": [
+          "configparser.ParsingError",
+          "FileNotFoundError",
+          "configparser.NoSectionError",
+          "configparser.NoOptionError",
+          "configparser.MissingSectionHeaderError",
+          "httpx.ReadError",
+          "tarfile.ReadError",
+          "FileExistsError",
+          "tarfile.OutsideDestinationError",
+          "configparser.DuplicateOptionError"
+        ],
+        "hybrid": [
+          "FileNotFoundError",
+          "IsADirectoryError",
+          "NotADirectoryError",
+          "FileExistsError",
+          "json.JSONDecodeError",
+          "configparser.MissingSectionHeaderError",
+          "OSError",
+          "tarfile.SpecialFileError",
+          "tarfile.ExtractError",
+          "asyncio.SendfileNotAvailableError"
+        ],
+        "rerank": [
+          "FileNotFoundError",
+          "configparser.NoSectionError",
+          "configparser.ParsingError",
+          "configparser.MissingSectionHeaderError",
+          "configparser.NoOptionError",
+          "configparser.DuplicateOptionError",
+          "json.JSONDecodeError",
+          "NotADirectoryError",
+          "OSError",
+          "httpx.ReadError"
+        ]
+      }
+    },
+    {
+      "case": "pool-timeout",
+      "target": "httpx.PoolTimeout",
+      "rankings": {
+        "bm25": [
+          "httpx.PoolTimeout",
+          "httpx.TooManyRedirects",
+          "httpx.ProtocolError",
+          "httpx.ConnectError",
+          "httpx.CloseError",
+          "httpx.ConnectTimeout",
+          "httpx.ReadError",
+          "httpx.WriteError",
+          "httpx.HTTPError",
+          "httpx.ReadTimeout"
+        ],
+        "vector": [
+          "httpx.PoolTimeout",
+          "httpx.ConnectTimeout",
+          "httpx.ReadTimeout",
+          "httpx.WriteTimeout",
+          "httpx.TimeoutException",
+          "httpx.StreamClosed",
+          "httpx.StreamConsumed",
+          "httpx.RequestNotRead",
+          "httpx.ResponseNotRead",
+          "httpx.UnsupportedProtocol"
+        ],
+        "hybrid": [
+          "httpx.PoolTimeout",
+          "httpx.TooManyRedirects",
+          "httpx.ProtocolError",
+          "httpx.ConnectError",
+          "httpx.CloseError",
+          "httpx.ConnectTimeout",
+          "httpx.ReadError",
+          "httpx.WriteError",
+          "httpx.HTTPError",
+          "httpx.ReadTimeout"
+        ],
+        "rerank": [
+          "httpx.PoolTimeout",
+          "httpx.ReadTimeout",
+          "httpx.WriteTimeout",
+          "httpx.ConnectTimeout",
+          "httpx.StreamClosed",
+          "httpx.ReadError",
+          "httpx.StreamConsumed",
+          "httpx.TimeoutException",
+          "httpx.WriteError",
+          "httpx.ProtocolError"
+        ]
+      }
+    },
+    {
+      "case": "indexerror",
+      "target": "IndexError",
+      "rankings": {
+        "bm25": [
+          "IndexError",
+          "sqlite3.DataError",
+          "LookupError",
+          "httpx.ConnectTimeout",
+          "httpx.ReadTimeout",
+          "httpx.WriteTimeout",
+          "httpx.PoolTimeout",
+          "OverflowError",
+          "httpx.TimeoutException",
+          "MemoryError"
+        ],
+        "vector": [
+          "IndexError",
+          "LookupError",
+          "configparser.NoSectionError",
+          "sqlite3.DataError",
+          "TabError",
+          "RecursionError",
+          "AssertionError",
+          "configparser.NoOptionError",
+          "configparser.InterpolationDepthError",
+          "httpx.ReadError"
+        ],
+        "hybrid": [
+          "IndexError",
+          "sqlite3.DataError",
+          "LookupError",
+          "httpx.ConnectTimeout",
+          "httpx.ReadTimeout",
+          "httpx.WriteTimeout",
+          "httpx.PoolTimeout",
+          "OverflowError",
+          "httpx.TimeoutException",
+          "MemoryError"
+        ],
+        "rerank": [
+          "IndexError",
+          "LookupError",
+          "sqlite3.DataError",
+          "AssertionError",
+          "OverflowError",
+          "httpx.ReadError",
+          "MemoryError",
+          "RecursionError",
+          "httpx.PoolTimeout",
+          "httpx.ReadTimeout"
+        ]
+      }
+    },
+    {
+      "case": "attributeerror",
+      "target": "AttributeError",
+      "rankings": {
+        "bm25": [
+          "AttributeError",
+          "configparser.MissingSectionHeaderError",
+          "pickle.UnpicklingError",
+          "BlockingIOError",
+          "UnboundLocalError",
+          "asyncio.InvalidStateError",
+          "ReferenceError",
+          "UnicodeError",
+          "re.error",
+          "TypeError"
+        ],
+        "vector": [
+          "httpx.ReadError",
+          "httpx.ResponseNotRead",
+          "httpx.RequestNotRead",
+          "configparser.NoOptionError",
+          "ipaddress.AddressValueError",
+          "httpx.WriteError",
+          "httpx.InvalidURL",
+          "EOFError",
+          "WindowsError",
+          "tarfile.AbsolutePathError"
+        ],
+        "hybrid": [
+          "AttributeError",
+          "configparser.MissingSectionHeaderError",
+          "pickle.UnpicklingError",
+          "BlockingIOError",
+          "UnboundLocalError",
+          "asyncio.InvalidStateError",
+          "ReferenceError",
+          "UnicodeError",
+          "re.error",
+          "TypeError"
+        ],
+        "rerank": [
+          "AttributeError",
+          "UnboundLocalError",
+          "ReferenceError",
+          "httpx.ResponseNotRead",
+          "httpx.RequestNotRead",
+          "httpx.ReadError",
+          "configparser.NoOptionError",
+          "TypeError",
+          "WindowsError",
+          "pickle.UnpicklingError"
+        ]
+      }
+    },
+    {
+      "case": "typeerror",
+      "target": "TypeError",
+      "rankings": {
+        "bm25": [
+          "BaseException",
+          "AttributeError",
+          "NameError",
+          "TypeError",
+          "BaseExceptionGroup",
+          "IndexError",
+          "SyntaxError",
+          "WindowsError",
+          "pickle.PicklingError",
+          "OSError"
+        ],
+        "vector": [
+          "SyntaxError",
+          "TabError",
+          "configparser.InterpolationDepthError",
+          "configparser.InterpolationError",
+          "ImportError",
+          "binascii.Incomplete",
+          "tarfile.CompressionError",
+          "re.error",
+          "argparse.ArgumentTypeError",
+          "struct.error"
+        ],
+        "hybrid": [
+          "BaseException",
+          "AttributeError",
+          "NameError",
+          "TypeError",
+          "BaseExceptionGroup",
+          "IndexError",
+          "SyntaxError",
+          "WindowsError",
+          "pickle.PicklingError",
+          "OSError"
+        ],
+        "rerank": [
+          "TypeError",
+          "argparse.ArgumentTypeError",
+          "IndexError",
+          "re.error",
+          "SyntaxError",
+          "struct.error",
+          "AttributeError",
+          "configparser.InterpolationError",
+          "BaseException",
+          "configparser.InterpolationDepthError"
+        ]
+      }
+    },
+    {
+      "case": "valueerror",
+      "target": "ValueError",
+      "rankings": {
+        "bm25": [
+          "UnicodeError",
+          "httpx.NetworkError",
+          "httpx.StreamError",
+          "gzip.BadGzipFile",
+          "LookupError",
+          "TypeError",
+          "zipfile.BadZipfile",
+          "asyncio.InvalidStateError",
+          "tarfile.AbsolutePathError",
+          "tarfile.AbsoluteLinkError"
+        ],
+        "vector": [
+          "binascii.Incomplete",
+          "httpx.InvalidURL",
+          "statistics.StatisticsError",
+          "ValueError",
+          "ZeroDivisionError",
+          "binascii.Error",
+          "asyncio.InvalidStateError",
+          "AssertionError",
+          "csv.Error",
+          "ArithmeticError"
+        ],
+        "hybrid": [
+          "UnicodeError",
+          "httpx.NetworkError",
+          "httpx.StreamError",
+          "gzip.BadGzipFile",
+          "LookupError",
+          "TypeError",
+          "zipfile.BadZipfile",
+          "asyncio.InvalidStateError",
+          "tarfile.AbsolutePathError",
+          "tarfile.AbsoluteLinkError"
+        ],
+        "rerank": [
+          "csv.Error",
+          "ValueError",
+          "TypeError",
+          "statistics.StatisticsError",
+          "binascii.Incomplete",
+          "UnicodeError",
+          "binascii.Error",
+          "ArithmeticError",
+          "LookupError",
+          "ZeroDivisionError"
+        ]
+      }
+    },
+    {
+      "case": "nameerror",
+      "target": "NameError",
+      "rankings": {
+        "bm25": [
+          "NameError",
+          "sqlite3.Warning",
+          "UnboundLocalError",
+          "AttributeError",
+          "BaseException",
+          "ImportError",
+          "configparser.DuplicateSectionError",
+          "httpx.CookieConflict",
+          "Exception",
+          "NotImplementedError"
+        ],
+        "vector": [
+          "UnboundLocalError",
+          "NameError",
+          "httpx.RequestNotRead",
+          "KeyError",
+          "httpx.RequestError",
+          "httpx.InvalidURL",
+          "httpx.ResponseNotRead",
+          "NotImplementedError",
+          "httpx.LocalProtocolError",
+          "httpx.UnsupportedProtocol"
+        ],
+        "hybrid": [
+          "NameError",
+          "sqlite3.Warning",
+          "UnboundLocalError",
+          "AttributeError",
+          "BaseException",
+          "ImportError",
+          "configparser.DuplicateSectionError",
+          "httpx.CookieConflict",
+          "Exception",
+          "NotImplementedError"
+        ],
+        "rerank": [
+          "NameError",
+          "UnboundLocalError",
+          "httpx.RequestNotRead",
+          "KeyError",
+          "httpx.ResponseNotRead",
+          "AttributeError",
+          "httpx.RequestError",
+          "httpx.CookieConflict",
+          "Exception",
+          "ImportError"
+        ]
+      }
+    },
+    {
+      "case": "unboundlocalerror",
+      "target": "UnboundLocalError",
+      "rankings": {
+        "bm25": [
+          "UnboundLocalError",
+          "NameError",
+          "ZeroDivisionError",
+          "TypeError",
+          "RuntimeError",
+          "tarfile.CompressionError",
+          "argparse.ArgumentError",
+          "SystemError",
+          "sqlite3.InternalError",
+          "SystemExit"
+        ],
+        "vector": [
+          "UnboundLocalError",
+          "asyncio.IncompleteReadError",
+          "httpx.RequestNotRead",
+          "configparser.MissingSectionHeaderError",
+          "EOFError",
+          "RuntimeError",
+          "tarfile.AbsolutePathError",
+          "tarfile.OutsideDestinationError",
+          "NameError",
+          "configparser.NoSectionError"
+        ],
+        "hybrid": [
+          "UnboundLocalError",
+          "NameError",
+          "ZeroDivisionError",
+          "TypeError",
+          "RuntimeError",
+          "tarfile.CompressionError",
+          "argparse.ArgumentError",
+          "SystemError",
+          "sqlite3.InternalError",
+          "SystemExit"
+        ],
+        "rerank": [
+          "UnboundLocalError",
+          "NameError",
+          "RuntimeError",
+          "SystemError",
+          "TypeError",
+          "ZeroDivisionError",
+          "asyncio.IncompleteReadError",
+          "sqlite3.InternalError",
+          "argparse.ArgumentError",
+          "configparser.NoSectionError"
+        ]
+      }
+    },
+    {
+      "case": "zerodivisionerror",
+      "target": "ZeroDivisionError",
+      "rankings": {
+        "bm25": [
+          "ZeroDivisionError",
+          "subprocess.CalledProcessError",
+          "ArithmeticError",
+          "UserWarning",
+          "tarfile.FilterError",
+          "struct.error",
+          "SystemExit",
+          "sqlite3.Warning",
+          "tarfile.HeaderError",
+          "httpx.RemoteProtocolError"
+        ],
+        "vector": [
+          "ZeroDivisionError",
+          "ArithmeticError",
+          "statistics.StatisticsError",
+          "sqlite3.DataError",
+          "AssertionError",
+          "IndexError",
+          "tarfile.TarError",
+          "OverflowError",
+          "subprocess.CalledProcessError",
+          "binascii.Error"
+        ],
+        "hybrid": [
+          "ZeroDivisionError",
+          "subprocess.CalledProcessError",
+          "ArithmeticError",
+          "UserWarning",
+          "tarfile.FilterError",
+          "struct.error",
+          "SystemExit",
+          "sqlite3.Warning",
+          "tarfile.HeaderError",
+          "httpx.RemoteProtocolError"
+        ],
+        "rerank": [
+          "ZeroDivisionError",
+          "ArithmeticError",
+          "statistics.StatisticsError",
+          "sqlite3.DataError",
+          "sqlite3.Warning",
+          "IndexError",
+          "AssertionError",
+          "UserWarning",
+          "OverflowError",
+          "tarfile.HeaderError"
+        ]
+      }
+    },
+    {
+      "case": "overflowerror",
+      "target": "OverflowError",
+      "rankings": {
+        "bm25": [
+          "OverflowError",
+          "IndexError",
+          "ArithmeticError",
+          "sqlite3.DataError",
+          "binascii.Error",
+          "csv.Error",
+          "re.error",
+          "configparser.Error",
+          "zipfile.BadZipFile",
+          "httpx.ProxyError"
+        ],
+        "vector": [
+          "OverflowError",
+          "IndexError",
+          "ArithmeticError",
+          "configparser.InterpolationDepthError",
+          "sqlite3.DataError",
+          "asyncio.LimitOverrunError",
+          "BufferError",
+          "tarfile.StreamError",
+          "TabError",
+          "AssertionError"
+        ],
+        "hybrid": [
+          "OverflowError",
+          "IndexError",
+          "ArithmeticError",
+          "sqlite3.DataError",
+          "binascii.Error",
+          "csv.Error",
+          "re.error",
+          "configparser.Error",
+          "zipfile.BadZipFile",
+          "httpx.ProxyError"
+        ],
+        "rerank": [
+          "OverflowError",
+          "ArithmeticError",
+          "sqlite3.DataError",
+          "BufferError",
+          "asyncio.LimitOverrunError",
+          "csv.Error",
+          "binascii.Error",
+          "IndexError",
+          "configparser.InterpolationDepthError",
+          "tarfile.StreamError"
+        ]
+      }
+    },
+    {
+      "case": "recursionerror",
+      "target": "RecursionError",
+      "rankings": {
+        "bm25": [
+          "RecursionError",
+          "asyncio.TimeoutError"
+        ],
+        "vector": [
+          "RecursionError",
+          "configparser.InterpolationDepthError",
+          "tarfile.OutsideDestinationError",
+          "BufferError",
+          "IndexError",
+          "AssertionError",
+          "KeyError",
+          "httpx.CloseError",
+          "tarfile.StreamError",
+          "LookupError"
+        ],
+        "hybrid": [
+          "RecursionError",
+          "asyncio.TimeoutError",
+          "configparser.InterpolationDepthError",
+          "tarfile.OutsideDestinationError",
+          "BufferError",
+          "IndexError",
+          "AssertionError",
+          "KeyError",
+          "httpx.CloseError",
+          "tarfile.StreamError"
+        ],
+        "rerank": [
+          "RecursionError",
+          "configparser.InterpolationDepthError",
+          "tarfile.OutsideDestinationError",
+          "AssertionError",
+          "tarfile.StreamError",
+          "IndexError",
+          "BufferError",
+          "httpx.CloseError",
+          "LookupError",
+          "asyncio.TimeoutError"
+        ]
+      }
+    },
+    {
+      "case": "assertionerror",
+      "target": "AssertionError",
+      "rankings": {
+        "bm25": [
+          "AssertionError"
+        ],
+        "vector": [
+          "AssertionError",
+          "csv.Error",
+          "zipfile.BadZipFile",
+          "asyncio.InvalidStateError",
+          "sqlite3.DataError",
+          "sqlite3.IntegrityError",
+          "httpx.ReadError",
+          "tarfile.FilterError",
+          "gzip.BadGzipFile",
+          "BufferError"
+        ],
+        "hybrid": [
+          "AssertionError",
+          "csv.Error",
+          "zipfile.BadZipFile",
+          "asyncio.InvalidStateError",
+          "sqlite3.DataError",
+          "sqlite3.IntegrityError",
+          "httpx.ReadError",
+          "tarfile.FilterError",
+          "gzip.BadGzipFile",
+          "BufferError"
+        ],
+        "rerank": [
+          "AssertionError",
+          "sqlite3.DataError",
+          "csv.Error",
+          "sqlite3.IntegrityError",
+          "BufferError",
+          "asyncio.InvalidStateError",
+          "httpx.ReadError",
+          "tarfile.FilterError",
+          "zipfile.BadZipFile",
+          "gzip.BadGzipFile"
+        ]
+      }
+    },
+    {
+      "case": "stopiteration",
+      "target": "StopIteration",
+      "rankings": {
+        "bm25": [
+          "StopIteration"
+        ],
+        "vector": [
+          "StopIteration",
+          "StopAsyncIteration",
+          "httpx.StreamConsumed",
+          "KeyboardInterrupt",
+          "configparser.InterpolationDepthError",
+          "RecursionError",
+          "GeneratorExit",
+          "InterruptedError",
+          "subprocess.TimeoutExpired",
+          "httpx.PoolTimeout"
+        ],
+        "hybrid": [
+          "StopIteration",
+          "StopAsyncIteration",
+          "httpx.StreamConsumed",
+          "KeyboardInterrupt",
+          "configparser.InterpolationDepthError",
+          "RecursionError",
+          "GeneratorExit",
+          "InterruptedError",
+          "subprocess.TimeoutExpired",
+          "httpx.PoolTimeout"
+        ],
+        "rerank": [
+          "StopIteration",
+          "StopAsyncIteration",
+          "InterruptedError",
+          "KeyboardInterrupt",
+          "httpx.StreamConsumed",
+          "GeneratorExit",
+          "RecursionError",
+          "httpx.PoolTimeout",
+          "configparser.InterpolationDepthError",
+          "subprocess.TimeoutExpired"
+        ]
+      }
+    },
+    {
+      "case": "importerror",
+      "target": "ImportError",
+      "rankings": {
+        "bm25": [
+          "ImportError",
+          "zipfile.BadZipfile",
+          "SystemError",
+          "ModuleNotFoundError",
+          "DeprecationWarning",
+          "FutureWarning",
+          "ResourceWarning",
+          "ImportWarning",
+          "EncodingWarning",
+          "NameError"
+        ],
+        "vector": [
+          "ImportWarning",
+          "ImportError",
+          "ModuleNotFoundError",
+          "statistics.StatisticsError",
+          "KeyError",
+          "configparser.InterpolationSyntaxError",
+          "configparser.InterpolationMissingOptionError",
+          "SystemError",
+          "binascii.Incomplete",
+          "sqlite3.Warning"
+        ],
+        "hybrid": [
+          "ImportError",
+          "zipfile.BadZipfile",
+          "SystemError",
+          "ModuleNotFoundError",
+          "DeprecationWarning",
+          "FutureWarning",
+          "ResourceWarning",
+          "ImportWarning",
+          "EncodingWarning",
+          "NameError"
+        ],
+        "rerank": [
+          "ImportError",
+          "statistics.StatisticsError",
+          "ModuleNotFoundError",
+          "SystemError",
+          "ImportWarning",
+          "configparser.InterpolationMissingOptionError",
+          "NameError",
+          "KeyError",
+          "DeprecationWarning",
+          "sqlite3.Warning"
+        ]
+      }
+    },
+    {
+      "case": "syntaxerror",
+      "target": "SyntaxError",
+      "rankings": {
+        "bm25": [
+          "argparse.ArgumentTypeError",
+          "SyntaxError",
+          "IndentationError",
+          "httpx.ProtocolError",
+          "httpx.StreamClosed",
+          "httpx.RemoteProtocolError",
+          "GeneratorExit",
+          "sqlite3.ProgrammingError",
+          "re.error",
+          "BrokenPipeError"
+        ],
+        "vector": [
+          "re.error",
+          "GeneratorExit",
+          "AssertionError",
+          "BufferError",
+          "KeyError",
+          "SyntaxError",
+          "UnboundLocalError",
+          "configparser.InterpolationSyntaxError",
+          "sqlite3.NotSupportedError",
+          "TabError"
+        ],
+        "hybrid": [
+          "argparse.ArgumentTypeError",
+          "SyntaxError",
+          "IndentationError",
+          "httpx.ProtocolError",
+          "httpx.StreamClosed",
+          "httpx.RemoteProtocolError",
+          "GeneratorExit",
+          "sqlite3.ProgrammingError",
+          "re.error",
+          "BrokenPipeError"
+        ],
+        "rerank": [
+          "re.error",
+          "SyntaxError",
+          "configparser.InterpolationSyntaxError",
+          "IndentationError",
+          "httpx.ProtocolError",
+          "sqlite3.ProgrammingError",
+          "argparse.ArgumentTypeError",
+          "sqlite3.NotSupportedError",
+          "TabError",
+          "GeneratorExit"
+        ]
+      }
+    },
+    {
+      "case": "indentationerror",
+      "target": "IndentationError",
+      "rankings": {
+        "bm25": [
+          "argparse.ArgumentTypeError",
+          "BlockingIOError",
+          "AssertionError",
+          "SyntaxError",
+          "ReferenceError",
+          "tarfile.ExtractError",
+          "TabError",
+          "TypeError",
+          "NotADirectoryError",
+          "IndentationError"
+        ],
+        "vector": [
+          "configparser.InterpolationSyntaxError",
+          "IndentationError",
+          "TabError",
+          "SyntaxError",
+          "sqlite3.Warning",
+          "configparser.InterpolationDepthError",
+          "AssertionError",
+          "re.error",
+          "configparser.InterpolationError",
+          "configparser.NoOptionError"
+        ],
+        "hybrid": [
+          "argparse.ArgumentTypeError",
+          "BlockingIOError",
+          "AssertionError",
+          "SyntaxError",
+          "ReferenceError",
+          "tarfile.ExtractError",
+          "TabError",
+          "TypeError",
+          "NotADirectoryError",
+          "IndentationError"
+        ],
+        "rerank": [
+          "TabError",
+          "IndentationError",
+          "SyntaxError",
+          "configparser.InterpolationSyntaxError",
+          "re.error",
+          "configparser.InterpolationError",
+          "configparser.InterpolationDepthError",
+          "argparse.ArgumentTypeError",
+          "sqlite3.Warning",
+          "AssertionError"
+        ]
+      }
+    },
+    {
+      "case": "unicodedecodeerror",
+      "target": "UnicodeDecodeError",
+      "rankings": {
+        "bm25": [
+          "UnicodeError",
+          "gzip.BadGzipFile",
+          "asyncio.InvalidStateError",
+          "UnicodeDecodeError",
+          "httpx.StreamError",
+          "RuntimeError",
+          "LookupError",
+          "ProcessLookupError",
+          "FileNotFoundError",
+          "tarfile.HeaderError"
+        ],
+        "vector": [
+          "UnicodeDecodeError",
+          "httpx.ReadError",
+          "UnicodeError",
+          "httpx.DecodingError",
+          "UnicodeEncodeError",
+          "httpx.InvalidURL",
+          "tarfile.HeaderError",
+          "EOFError",
+          "binascii.Incomplete",
+          "tarfile.CompressionError"
+        ],
+        "hybrid": [
+          "UnicodeError",
+          "gzip.BadGzipFile",
+          "asyncio.InvalidStateError",
+          "UnicodeDecodeError",
+          "httpx.StreamError",
+          "RuntimeError",
+          "LookupError",
+          "ProcessLookupError",
+          "FileNotFoundError",
+          "tarfile.HeaderError"
+        ],
+        "rerank": [
+          "UnicodeError",
+          "UnicodeDecodeError",
+          "binascii.Incomplete",
+          "httpx.DecodingError",
+          "gzip.BadGzipFile",
+          "EOFError",
+          "RuntimeError",
+          "tarfile.HeaderError",
+          "UnicodeEncodeError",
+          "LookupError"
+        ]
+      }
+    },
+    {
+      "case": "unicodeencodeerror",
+      "target": "UnicodeEncodeError",
+      "rankings": {
+        "bm25": [
+          "IndexError",
+          "SyntaxError",
+          "RuntimeError",
+          "configparser.NoOptionError",
+          "UnicodeEncodeError",
+          "KeyError",
+          "sqlite3.NotSupportedError",
+          "asyncio.InvalidStateError",
+          "OverflowError",
+          "asyncio.CancelledError"
+        ],
+        "vector": [
+          "UnicodeEncodeError",
+          "UnicodeError",
+          "UnicodeDecodeError",
+          "binascii.Incomplete",
+          "UnicodeTranslateError",
+          "IndexError",
+          "UnicodeWarning",
+          "tarfile.CompressionError",
+          "binascii.Error",
+          "httpx.InvalidURL"
+        ],
+        "hybrid": [
+          "IndexError",
+          "SyntaxError",
+          "RuntimeError",
+          "configparser.NoOptionError",
+          "UnicodeEncodeError",
+          "KeyError",
+          "sqlite3.NotSupportedError",
+          "asyncio.InvalidStateError",
+          "OverflowError",
+          "asyncio.CancelledError"
+        ],
+        "rerank": [
+          "UnicodeEncodeError",
+          "binascii.Error",
+          "UnicodeError",
+          "binascii.Incomplete",
+          "IndexError",
+          "UnicodeDecodeError",
+          "RuntimeError",
+          "tarfile.CompressionError",
+          "UnicodeTranslateError",
+          "UnicodeWarning"
+        ]
+      }
+    },
+    {
+      "case": "fileexistserror",
+      "target": "FileExistsError",
+      "rankings": {
+        "bm25": [
+          "FileExistsError",
+          "FileNotFoundError",
+          "IsADirectoryError",
+          "NotADirectoryError",
+          "configparser.ParsingError",
+          "configparser.MissingSectionHeaderError",
+          "tarfile.SpecialFileError",
+          "ProcessLookupError",
+          "ChildProcessError",
+          "asyncio.SendfileNotAvailableError"
+        ],
+        "vector": [
+          "FileExistsError",
+          "FileNotFoundError",
+          "tarfile.OutsideDestinationError",
+          "BufferError",
+          "WindowsError",
+          "configparser.NoSectionError",
+          "KeyError",
+          "tarfile.StreamError",
+          "configparser.NoOptionError",
+          "PermissionError"
+        ],
+        "hybrid": [
+          "FileExistsError",
+          "FileNotFoundError",
+          "IsADirectoryError",
+          "NotADirectoryError",
+          "configparser.ParsingError",
+          "configparser.MissingSectionHeaderError",
+          "tarfile.SpecialFileError",
+          "ProcessLookupError",
+          "ChildProcessError",
+          "asyncio.SendfileNotAvailableError"
+        ],
+        "rerank": [
+          "FileExistsError",
+          "IsADirectoryError",
+          "PermissionError",
+          "WindowsError",
+          "NotADirectoryError",
+          "FileNotFoundError",
+          "tarfile.OutsideDestinationError",
+          "tarfile.SpecialFileError",
+          "ProcessLookupError",
+          "configparser.NoOptionError"
+        ]
+      }
+    },
+    {
+      "case": "isadirectoryerror",
+      "target": "IsADirectoryError",
+      "rankings": {
+        "bm25": [
+          "IsADirectoryError",
+          "NotADirectoryError",
+          "FileNotFoundError",
+          "FileExistsError",
+          "tarfile.OutsideDestinationError",
+          "tarfile.LinkOutsideDestinationError",
+          "ConnectionResetError",
+          "InterruptedError",
+          "ConnectionAbortedError",
+          "ConnectionRefusedError"
+        ],
+        "vector": [
+          "IsADirectoryError",
+          "NotADirectoryError",
+          "WindowsError",
+          "configparser.MissingSectionHeaderError",
+          "FileExistsError",
+          "FileNotFoundError",
+          "configparser.NoSectionError",
+          "configparser.ParsingError",
+          "tarfile.LinkOutsideDestinationError",
+          "httpx.ConnectError"
+        ],
+        "hybrid": [
+          "IsADirectoryError",
+          "NotADirectoryError",
+          "FileNotFoundError",
+          "FileExistsError",
+          "tarfile.OutsideDestinationError",
+          "tarfile.LinkOutsideDestinationError",
+          "ConnectionResetError",
+          "InterruptedError",
+          "ConnectionAbortedError",
+          "ConnectionRefusedError"
+        ],
+        "rerank": [
+          "IsADirectoryError",
+          "NotADirectoryError",
+          "tarfile.OutsideDestinationError",
+          "FileNotFoundError",
+          "tarfile.LinkOutsideDestinationError",
+          "configparser.ParsingError",
+          "WindowsError",
+          "FileExistsError",
+          "configparser.MissingSectionHeaderError",
+          "configparser.NoSectionError"
+        ]
+      }
+    },
+    {
+      "case": "notadirectoryerror",
+      "target": "NotADirectoryError",
+      "rankings": {
+        "bm25": [
+          "NotADirectoryError",
+          "FileExistsError",
+          "FileNotFoundError",
+          "IsADirectoryError",
+          "tarfile.OutsideDestinationError",
+          "tarfile.LinkOutsideDestinationError",
+          "ProcessLookupError",
+          "ChildProcessError",
+          "ConnectionResetError",
+          "ConnectionAbortedError"
+        ],
+        "vector": [
+          "NotADirectoryError",
+          "IsADirectoryError",
+          "tarfile.OutsideDestinationError",
+          "FileNotFoundError",
+          "tarfile.AbsolutePathError",
+          "tarfile.StreamError",
+          "FileExistsError",
+          "tarfile.LinkOutsideDestinationError",
+          "tarfile.FilterError",
+          "tarfile.ExtractError"
+        ],
+        "hybrid": [
+          "NotADirectoryError",
+          "FileNotFoundError",
+          "FileExistsError",
+          "IsADirectoryError",
+          "tarfile.OutsideDestinationError",
+          "tarfile.LinkOutsideDestinationError",
+          "ProcessLookupError",
+          "ChildProcessError",
+          "ConnectionResetError",
+          "ConnectionAbortedError"
+        ],
+        "rerank": [
+          "NotADirectoryError",
+          "IsADirectoryError",
+          "tarfile.OutsideDestinationError",
+          "tarfile.StreamError",
+          "FileNotFoundError",
+          "tarfile.AbsolutePathError",
+          "tarfile.ExtractError",
+          "tarfile.LinkOutsideDestinationError",
+          "tarfile.FilterError",
+          "FileExistsError"
+        ]
+      }
+    },
+    {
+      "case": "buffererror",
+      "target": "BufferError",
+      "rankings": {
+        "bm25": [
+          "BufferError",
+          "tarfile.CompressionError",
+          "KeyError",
+          "statistics.StatisticsError",
+          "configparser.InterpolationDepthError",
+          "StopAsyncIteration",
+          "httpx.InvalidURL",
+          "asyncio.CancelledError",
+          "pickle.PicklingError",
+          "pickle.UnpicklingError"
+        ],
+        "vector": [
+          "BufferError",
+          "struct.error",
+          "binascii.Incomplete",
+          "asyncio.LimitOverrunError",
+          "tarfile.OutsideDestinationError",
+          "ImportError",
+          "httpx.WriteError",
+          "httpx.ReadError",
+          "tarfile.HeaderError",
+          "FileExistsError"
+        ],
+        "hybrid": [
+          "BufferError",
+          "tarfile.CompressionError",
+          "KeyError",
+          "statistics.StatisticsError",
+          "configparser.InterpolationDepthError",
+          "StopAsyncIteration",
+          "httpx.InvalidURL",
+          "asyncio.CancelledError",
+          "pickle.PicklingError",
+          "pickle.UnpicklingError"
+        ],
+        "rerank": [
+          "BufferError",
+          "asyncio.LimitOverrunError",
+          "binascii.Incomplete",
+          "tarfile.HeaderError",
+          "struct.error",
+          "pickle.PicklingError",
+          "httpx.WriteError",
+          "httpx.ReadError",
+          "tarfile.OutsideDestinationError",
+          "tarfile.CompressionError"
+        ]
+      }
+    },
+    {
+      "case": "referenceerror",
+      "target": "ReferenceError",
+      "rankings": {
+        "bm25": [
+          "configparser.InterpolationMissingOptionError",
+          "FileExistsError",
+          "configparser.MissingSectionHeaderError",
+          "ReferenceError",
+          "StopAsyncIteration",
+          "UnboundLocalError",
+          "AttributeError",
+          "asyncio.InvalidStateError",
+          "TypeError",
+          "pickle.PicklingError"
+        ],
+        "vector": [
+          "ReferenceError",
+          "UnboundLocalError",
+          "tarfile.LinkFallbackError",
+          "MemoryError",
+          "configparser.InterpolationMissingOptionError",
+          "zipfile.BadZipfile",
+          "OSError",
+          "BufferError",
+          "pickle.PicklingError",
+          "AttributeError"
+        ],
+        "hybrid": [
+          "configparser.InterpolationMissingOptionError",
+          "FileExistsError",
+          "configparser.MissingSectionHeaderError",
+          "ReferenceError",
+          "StopAsyncIteration",
+          "UnboundLocalError",
+          "AttributeError",
+          "asyncio.InvalidStateError",
+          "TypeError",
+          "pickle.PicklingError"
+        ],
+        "rerank": [
+          "ReferenceError",
+          "MemoryError",
+          "TypeError",
+          "asyncio.InvalidStateError",
+          "BufferError",
+          "UnboundLocalError",
+          "pickle.PicklingError",
+          "AttributeError",
+          "configparser.InterpolationMissingOptionError",
+          "StopAsyncIteration"
+        ]
+      }
+    },
+    {
+      "case": "re-error",
+      "target": "re.error",
+      "rankings": {
+        "bm25": [
+          "re.error",
+          "SystemError",
+          "TimeoutError",
+          "httpx.TransportError",
+          "asyncio.CancelledError",
+          "binascii.Error",
+          "csv.Error",
+          "configparser.Error",
+          "zipfile.BadZipFile",
+          "httpx.ProxyError"
+        ],
+        "vector": [
+          "re.error",
+          "TabError",
+          "IndentationError",
+          "AssertionError",
+          "configparser.InterpolationSyntaxError",
+          "binascii.Error",
+          "IndexError",
+          "KeyError",
+          "configparser.NoOptionError",
+          "SyntaxError"
+        ],
+        "hybrid": [
+          "re.error",
+          "SystemError",
+          "TimeoutError",
+          "httpx.TransportError",
+          "asyncio.CancelledError",
+          "binascii.Error",
+          "csv.Error",
+          "configparser.Error",
+          "zipfile.BadZipFile",
+          "httpx.ProxyError"
+        ],
+        "rerank": [
+          "re.error",
+          "SyntaxError",
+          "SystemError",
+          "configparser.InterpolationSyntaxError",
+          "csv.Error",
+          "binascii.Error",
+          "IndexError",
+          "configparser.Error",
+          "AssertionError",
+          "zipfile.BadZipFile"
+        ]
+      }
+    },
+    {
+      "case": "sqlite3-integrityerror",
+      "target": "sqlite3.IntegrityError",
+      "rankings": {
+        "bm25": [
+          "sqlite3.IntegrityError",
+          "ProcessLookupError",
+          "httpx.ConnectError",
+          "httpx.CloseError",
+          "FileNotFoundError",
+          "httpx.ReadError",
+          "httpx.WriteError",
+          "sqlite3.Warning",
+          "httpx.DecodingError",
+          "ChildProcessError"
+        ],
+        "vector": [
+          "sqlite3.IntegrityError",
+          "sqlite3.Warning",
+          "configparser.DuplicateSectionError",
+          "AssertionError",
+          "sqlite3.InternalError",
+          "sqlite3.Error",
+          "sqlite3.InterfaceError",
+          "sqlite3.ProgrammingError",
+          "configparser.InterpolationDepthError",
+          "BufferError"
+        ],
+        "hybrid": [
+          "sqlite3.IntegrityError",
+          "ProcessLookupError",
+          "httpx.ConnectError",
+          "httpx.CloseError",
+          "FileNotFoundError",
+          "httpx.ReadError",
+          "httpx.WriteError",
+          "sqlite3.Warning",
+          "httpx.DecodingError",
+          "ChildProcessError"
+        ],
+        "rerank": [
+          "sqlite3.IntegrityError",
+          "sqlite3.Error",
+          "sqlite3.ProgrammingError",
+          "sqlite3.InternalError",
+          "sqlite3.Warning",
+          "sqlite3.InterfaceError",
+          "AssertionError",
+          "configparser.DuplicateSectionError",
+          "ProcessLookupError",
+          "httpx.CloseError"
+        ]
+      }
+    },
+    {
+      "case": "sqlite3-operationalerror",
+      "target": "sqlite3.OperationalError",
+      "rankings": {
+        "bm25": [
+          "sqlite3.OperationalError",
+          "sqlite3.Warning",
+          "configparser.MissingSectionHeaderError",
+          "sqlite3.ProgrammingError",
+          "IsADirectoryError",
+          "sqlite3.InterfaceError",
+          "UnboundLocalError",
+          "ValueError",
+          "sqlite3.IntegrityError",
+          "sqlite3.DataError"
+        ],
+        "vector": [
+          "sqlite3.OperationalError",
+          "BufferError",
+          "configparser.NoOptionError",
+          "sqlite3.IntegrityError",
+          "KeyError",
+          "sqlite3.DatabaseError",
+          "FileNotFoundError",
+          "sqlite3.ProgrammingError",
+          "sqlite3.InternalError",
+          "ProcessLookupError"
+        ],
+        "hybrid": [
+          "sqlite3.OperationalError",
+          "sqlite3.Warning",
+          "configparser.MissingSectionHeaderError",
+          "sqlite3.ProgrammingError",
+          "IsADirectoryError",
+          "sqlite3.InterfaceError",
+          "UnboundLocalError",
+          "ValueError",
+          "sqlite3.IntegrityError",
+          "sqlite3.DataError"
+        ],
+        "rerank": [
+          "sqlite3.OperationalError",
+          "sqlite3.ProgrammingError",
+          "sqlite3.IntegrityError",
+          "sqlite3.DatabaseError",
+          "sqlite3.InterfaceError",
+          "sqlite3.InternalError",
+          "sqlite3.DataError",
+          "sqlite3.Warning",
+          "KeyError",
+          "ProcessLookupError"
+        ]
+      }
+    },
+    {
+      "case": "sqlite3-programmingerror",
+      "target": "sqlite3.ProgrammingError",
+      "rankings": {
+        "bm25": [
+          "sqlite3.ProgrammingError",
+          "SyntaxError",
+          "sqlite3.Error",
+          "sqlite3.DataError",
+          "sqlite3.InternalError",
+          "sqlite3.OperationalError",
+          "IndentationError",
+          "configparser.InterpolationDepthError",
+          "sqlite3.DatabaseError",
+          "StopIteration"
+        ],
+        "vector": [
+          "sqlite3.ProgrammingError",
+          "binascii.Error",
+          "sqlite3.NotSupportedError",
+          "sqlite3.Warning",
+          "sqlite3.InterfaceError",
+          "sqlite3.DataError",
+          "sqlite3.OperationalError",
+          "KeyError",
+          "binascii.Incomplete",
+          "sqlite3.IntegrityError"
+        ],
+        "hybrid": [
+          "sqlite3.ProgrammingError",
+          "SyntaxError",
+          "sqlite3.Error",
+          "sqlite3.DataError",
+          "sqlite3.InternalError",
+          "sqlite3.OperationalError",
+          "IndentationError",
+          "configparser.InterpolationDepthError",
+          "sqlite3.DatabaseError",
+          "StopIteration"
+        ],
+        "rerank": [
+          "sqlite3.ProgrammingError",
+          "sqlite3.InterfaceError",
+          "sqlite3.Error",
+          "sqlite3.DatabaseError",
+          "sqlite3.Warning",
+          "sqlite3.OperationalError",
+          "sqlite3.InternalError",
+          "sqlite3.IntegrityError",
+          "sqlite3.NotSupportedError",
+          "sqlite3.DataError"
+        ]
+      }
+    },
+    {
+      "case": "zipfile-badzipfile",
+      "target": "zipfile.BadZipFile",
+      "rankings": {
+        "bm25": [
+          "zipfile.BadZipFile",
+          "zipfile.LargeZipFile",
+          "zipfile.BadZipfile",
+          "asyncio.SendfileNotAvailableError",
+          "FileNotFoundError",
+          "IsADirectoryError",
+          "configparser.ParsingError",
+          "tarfile.SpecialFileError",
+          "configparser.MissingSectionHeaderError",
+          "FileExistsError"
+        ],
+        "vector": [
+          "zipfile.BadZipFile",
+          "zipfile.BadZipfile",
+          "gzip.BadGzipFile",
+          "zipfile.LargeZipFile",
+          "httpx.InvalidURL",
+          "tarfile.SpecialFileError",
+          "tarfile.LinkFallbackError",
+          "tarfile.ReadError",
+          "httpx.ReadError",
+          "tarfile.StreamError"
+        ],
+        "hybrid": [
+          "zipfile.BadZipFile",
+          "zipfile.LargeZipFile",
+          "zipfile.BadZipfile",
+          "asyncio.SendfileNotAvailableError",
+          "FileNotFoundError",
+          "IsADirectoryError",
+          "configparser.ParsingError",
+          "tarfile.SpecialFileError",
+          "configparser.MissingSectionHeaderError",
+          "FileExistsError"
+        ],
+        "rerank": [
+          "zipfile.BadZipFile",
+          "zipfile.BadZipfile",
+          "zipfile.LargeZipFile",
+          "tarfile.StreamError",
+          "gzip.BadGzipFile",
+          "tarfile.ReadError",
+          "tarfile.SpecialFileError",
+          "tarfile.LinkFallbackError",
+          "configparser.ParsingError",
+          "httpx.ReadError"
+        ]
+      }
+    },
+    {
+      "case": "gzip-badgzipfile",
+      "target": "gzip.BadGzipFile",
+      "rankings": {
+        "bm25": [
+          "gzip.BadGzipFile",
+          "EOFError",
+          "asyncio.SendfileNotAvailableError",
+          "zipfile.LargeZipFile",
+          "configparser.ParsingError",
+          "tarfile.SpecialFileError",
+          "SyntaxError",
+          "configparser.MissingSectionHeaderError",
+          "NotADirectoryError",
+          "IsADirectoryError"
+        ],
+        "vector": [
+          "zipfile.BadZipfile",
+          "zipfile.BadZipFile",
+          "gzip.BadGzipFile",
+          "zipfile.LargeZipFile",
+          "tarfile.CompressionError",
+          "tarfile.SpecialFileError",
+          "tarfile.ReadError",
+          "httpx.InvalidURL",
+          "tarfile.HeaderError",
+          "configparser.ParsingError"
+        ],
+        "hybrid": [
+          "gzip.BadGzipFile",
+          "EOFError",
+          "zipfile.LargeZipFile",
+          "asyncio.SendfileNotAvailableError",
+          "configparser.ParsingError",
+          "tarfile.SpecialFileError",
+          "SyntaxError",
+          "configparser.MissingSectionHeaderError",
+          "NotADirectoryError",
+          "IsADirectoryError"
+        ],
+        "rerank": [
+          "gzip.BadGzipFile",
+          "tarfile.CompressionError",
+          "tarfile.ReadError",
+          "tarfile.HeaderError",
+          "zipfile.BadZipfile",
+          "zipfile.BadZipFile",
+          "tarfile.SpecialFileError",
+          "zipfile.LargeZipFile",
+          "configparser.ParsingError",
+          "SyntaxError"
+        ]
+      }
+    },
+    {
+      "case": "configparser-nosectionerror",
+      "target": "configparser.NoSectionError",
+      "rankings": {
+        "bm25": [
+          "configparser.NoSectionError",
+          "configparser.MissingSectionHeaderError",
+          "configparser.NoOptionError",
+          "configparser.DuplicateSectionError",
+          "configparser.Error",
+          "configparser.ParsingError",
+          "configparser.InterpolationError",
+          "configparser.InterpolationMissingOptionError",
+          "UnboundLocalError",
+          "configparser.InterpolationDepthError"
+        ],
+        "vector": [
+          "configparser.NoSectionError",
+          "configparser.NoOptionError",
+          "configparser.MissingSectionHeaderError",
+          "configparser.DuplicateSectionError",
+          "configparser.ParsingError",
+          "configparser.Error",
+          "httpx.ConnectError",
+          "sqlite3.ProgrammingError",
+          "sqlite3.NotSupportedError",
+          "sqlite3.OperationalError"
+        ],
+        "hybrid": [
+          "configparser.NoSectionError",
+          "configparser.MissingSectionHeaderError",
+          "configparser.NoOptionError",
+          "configparser.DuplicateSectionError",
+          "configparser.Error",
+          "configparser.ParsingError",
+          "configparser.InterpolationError",
+          "configparser.InterpolationMissingOptionError",
+          "UnboundLocalError",
+          "configparser.InterpolationDepthError"
+        ],
+        "rerank": [
+          "configparser.NoSectionError",
+          "configparser.MissingSectionHeaderError",
+          "configparser.NoOptionError",
+          "configparser.Error",
+          "configparser.ParsingError",
+          "configparser.DuplicateSectionError",
+          "sqlite3.OperationalError",
+          "configparser.InterpolationMissingOptionError",
+          "sqlite3.ProgrammingError",
+          "configparser.InterpolationError"
+        ]
+      }
+    },
+    {
+      "case": "configparser-nooptionerror",
+      "target": "configparser.NoOptionError",
+      "rankings": {
+        "bm25": [
+          "configparser.NoOptionError",
+          "configparser.MissingSectionHeaderError",
+          "configparser.DuplicateSectionError",
+          "configparser.NoSectionError",
+          "configparser.InterpolationMissingOptionError",
+          "configparser.DuplicateOptionError",
+          "configparser.Error",
+          "UnboundLocalError",
+          "configparser.ParsingError",
+          "configparser.InterpolationError"
+        ],
+        "vector": [
+          "configparser.NoOptionError",
+          "configparser.NoSectionError",
+          "configparser.MissingSectionHeaderError",
+          "httpx.ConnectError",
+          "configparser.DuplicateSectionError",
+          "configparser.InterpolationMissingOptionError",
+          "httpx.ReadError",
+          "sqlite3.OperationalError",
+          "sqlite3.ProgrammingError",
+          "WindowsError"
+        ],
+        "hybrid": [
+          "configparser.NoOptionError",
+          "configparser.MissingSectionHeaderError",
+          "configparser.DuplicateSectionError",
+          "configparser.NoSectionError",
+          "configparser.InterpolationMissingOptionError",
+          "configparser.DuplicateOptionError",
+          "configparser.Error",
+          "UnboundLocalError",
+          "configparser.ParsingError",
+          "configparser.InterpolationError"
+        ],
+        "rerank": [
+          "configparser.NoOptionError",
+          "configparser.NoSectionError",
+          "configparser.MissingSectionHeaderError",
+          "configparser.InterpolationMissingOptionError",
+          "configparser.Error",
+          "configparser.DuplicateOptionError",
+          "configparser.ParsingError",
+          "sqlite3.OperationalError",
+          "configparser.DuplicateSectionError",
+          "sqlite3.ProgrammingError"
+        ]
+      }
+    },
+    {
+      "case": "configparser-duplicateoptionerror",
+      "target": "configparser.DuplicateOptionError",
+      "rankings": {
+        "bm25": [
+          "configparser.DuplicateOptionError",
+          "configparser.NoOptionError",
+          "configparser.DuplicateSectionError",
+          "configparser.InterpolationMissingOptionError",
+          "FileExistsError",
+          "argparse.ArgumentTypeError",
+          "configparser.NoSectionError",
+          "configparser.MissingSectionHeaderError",
+          "SyntaxError",
+          "httpx.ReadTimeout"
+        ],
+        "vector": [
+          "configparser.DuplicateOptionError",
+          "configparser.DuplicateSectionError",
+          "configparser.NoOptionError",
+          "configparser.ParsingError",
+          "configparser.NoSectionError",
+          "configparser.InterpolationMissingOptionError",
+          "BufferError",
+          "configparser.Error",
+          "configparser.InterpolationDepthError",
+          "configparser.MissingSectionHeaderError"
+        ],
+        "hybrid": [
+          "configparser.DuplicateOptionError",
+          "configparser.NoOptionError",
+          "configparser.DuplicateSectionError",
+          "configparser.InterpolationMissingOptionError",
+          "FileExistsError",
+          "argparse.ArgumentTypeError",
+          "configparser.NoSectionError",
+          "configparser.MissingSectionHeaderError",
+          "SyntaxError",
+          "httpx.ReadTimeout"
+        ],
+        "rerank": [
+          "configparser.DuplicateOptionError",
+          "configparser.DuplicateSectionError",
+          "configparser.Error",
+          "configparser.ParsingError",
+          "configparser.MissingSectionHeaderError",
+          "configparser.NoOptionError",
+          "configparser.NoSectionError",
+          "configparser.InterpolationMissingOptionError",
+          "argparse.ArgumentTypeError",
+          "configparser.InterpolationDepthError"
+        ]
+      }
+    },
+    {
+      "case": "configparser-missingsectionheadererror",
+      "target": "configparser.MissingSectionHeaderError",
+      "rankings": {
+        "bm25": [
+          "configparser.MissingSectionHeaderError",
+          "configparser.DuplicateSectionError",
+          "configparser.ParsingError",
+          "SyntaxError",
+          "argparse.ArgumentTypeError",
+          "configparser.NoSectionError",
+          "configparser.NoOptionError",
+          "configparser.DuplicateOptionError",
+          "re.error",
+          "configparser.InterpolationError"
+        ],
+        "vector": [
+          "configparser.MissingSectionHeaderError",
+          "configparser.NoSectionError",
+          "configparser.NoOptionError",
+          "configparser.ParsingError",
+          "configparser.DuplicateSectionError",
+          "tarfile.HeaderError",
+          "httpx.ReadError",
+          "tarfile.ReadError",
+          "httpx.RequestNotRead",
+          "binascii.Incomplete"
+        ],
+        "hybrid": [
+          "configparser.MissingSectionHeaderError",
+          "configparser.DuplicateSectionError",
+          "configparser.ParsingError",
+          "SyntaxError",
+          "argparse.ArgumentTypeError",
+          "configparser.NoSectionError",
+          "configparser.NoOptionError",
+          "configparser.DuplicateOptionError",
+          "re.error",
+          "configparser.InterpolationError"
+        ],
+        "rerank": [
+          "configparser.MissingSectionHeaderError",
+          "configparser.NoSectionError",
+          "configparser.NoOptionError",
+          "configparser.ParsingError",
+          "configparser.DuplicateSectionError",
+          "configparser.DuplicateOptionError",
+          "re.error",
+          "configparser.InterpolationError",
+          "SyntaxError",
+          "httpx.ReadError"
+        ]
+      }
+    },
+    {
+      "case": "statistics-statisticserror",
+      "target": "statistics.StatisticsError",
+      "rankings": {
+        "bm25": [
+          "statistics.StatisticsError",
+          "BaseException",
+          "EOFError",
+          "configparser.MissingSectionHeaderError",
+          "binascii.Incomplete",
+          "httpx.ReadError",
+          "httpx.WriteError",
+          "httpx.ReadTimeout",
+          "httpx.WriteTimeout",
+          "sqlite3.DataError"
+        ],
+        "vector": [
+          "statistics.StatisticsError",
+          "binascii.Incomplete",
+          "csv.Error",
+          "httpx.ReadError",
+          "EOFError",
+          "TabError",
+          "asyncio.InvalidStateError",
+          "tarfile.TarError",
+          "AssertionError",
+          "binascii.Error"
+        ],
+        "hybrid": [
+          "statistics.StatisticsError",
+          "BaseException",
+          "EOFError",
+          "configparser.MissingSectionHeaderError",
+          "binascii.Incomplete",
+          "httpx.ReadError",
+          "httpx.WriteError",
+          "httpx.ReadTimeout",
+          "httpx.WriteTimeout",
+          "sqlite3.DataError"
+        ],
+        "rerank": [
+          "statistics.StatisticsError",
+          "csv.Error",
+          "sqlite3.DataError",
+          "AssertionError",
+          "binascii.Incomplete",
+          "EOFError",
+          "BaseException",
+          "httpx.ReadError",
+          "httpx.WriteError",
+          "binascii.Error"
+        ]
+      }
+    },
+    {
+      "case": "ipaddress-addressvalueerror",
+      "target": "ipaddress.AddressValueError",
+      "rankings": {
+        "bm25": [
+          "ipaddress.AddressValueError",
+          "ipaddress.NetmaskValueError",
+          "SyntaxError",
+          "configparser.NoOptionError",
+          "KeyError",
+          "sqlite3.NotSupportedError",
+          "ModuleNotFoundError",
+          "IndexError",
+          "TypeError",
+          "httpx.StreamError"
+        ],
+        "vector": [
+          "ipaddress.AddressValueError",
+          "ipaddress.NetmaskValueError",
+          "sqlite3.DataError",
+          "tarfile.OutsideDestinationError",
+          "configparser.InterpolationDepthError",
+          "IndexError",
+          "tarfile.StreamError",
+          "tarfile.LinkOutsideDestinationError",
+          "ValueError",
+          "httpx.InvalidURL"
+        ],
+        "hybrid": [
+          "ipaddress.AddressValueError",
+          "ipaddress.NetmaskValueError",
+          "SyntaxError",
+          "configparser.NoOptionError",
+          "KeyError",
+          "sqlite3.NotSupportedError",
+          "ModuleNotFoundError",
+          "IndexError",
+          "TypeError",
+          "httpx.StreamError"
+        ],
+        "rerank": [
+          "ipaddress.NetmaskValueError",
+          "ipaddress.AddressValueError",
+          "ValueError",
+          "TypeError",
+          "sqlite3.DataError",
+          "IndexError",
+          "SyntaxError",
+          "httpx.InvalidURL",
+          "configparser.InterpolationDepthError",
+          "tarfile.LinkOutsideDestinationError"
+        ]
+      }
+    },
+    {
+      "case": "ipaddress-netmaskvalueerror",
+      "target": "ipaddress.NetmaskValueError",
+      "rankings": {
+        "bm25": [
+          "ipaddress.NetmaskValueError",
+          "ipaddress.AddressValueError",
+          "json.JSONDecodeError",
+          "re.error",
+          "configparser.NoSectionError",
+          "sqlite3.OperationalError",
+          "tarfile.CompressionError",
+          "configparser.NoOptionError",
+          "ModuleNotFoundError",
+          "KeyError"
+        ],
+        "vector": [
+          "ipaddress.NetmaskValueError",
+          "ipaddress.AddressValueError",
+          "httpx.InvalidURL",
+          "httpx.ProtocolError",
+          "httpx.TooManyRedirects",
+          "configparser.InterpolationDepthError",
+          "httpx.WriteError",
+          "tarfile.StreamError",
+          "httpx.ConnectError",
+          "zipfile.LargeZipFile"
+        ],
+        "hybrid": [
+          "ipaddress.NetmaskValueError",
+          "ipaddress.AddressValueError",
+          "json.JSONDecodeError",
+          "re.error",
+          "configparser.NoSectionError",
+          "sqlite3.OperationalError",
+          "tarfile.CompressionError",
+          "configparser.NoOptionError",
+          "ModuleNotFoundError",
+          "KeyError"
+        ],
+        "rerank": [
+          "ipaddress.NetmaskValueError",
+          "ipaddress.AddressValueError",
+          "re.error",
+          "httpx.ProtocolError",
+          "configparser.NoOptionError",
+          "httpx.WriteError",
+          "json.JSONDecodeError",
+          "configparser.InterpolationDepthError",
+          "httpx.TooManyRedirects",
+          "KeyError"
+        ]
+      }
+    },
+    {
+      "case": "struct-error",
+      "target": "struct.error",
+      "rankings": {
+        "bm25": [
+          "struct.error",
+          "BytesWarning",
+          "BufferError",
+          "asyncio.LimitOverrunError",
+          "tarfile.HeaderError",
+          "UnicodeEncodeError",
+          "UnicodeDecodeError",
+          "UnicodeTranslateError",
+          "re.error",
+          "binascii.Error"
+        ],
+        "vector": [
+          "struct.error",
+          "BufferError",
+          "httpx.ReadError",
+          "asyncio.LimitOverrunError",
+          "tarfile.StreamError",
+          "tarfile.HeaderError",
+          "tarfile.CompressionError",
+          "configparser.MissingSectionHeaderError",
+          "httpx.DecodingError",
+          "configparser.InterpolationDepthError"
+        ],
+        "hybrid": [
+          "struct.error",
+          "BytesWarning",
+          "BufferError",
+          "asyncio.LimitOverrunError",
+          "tarfile.HeaderError",
+          "UnicodeEncodeError",
+          "UnicodeDecodeError",
+          "UnicodeTranslateError",
+          "re.error",
+          "binascii.Error"
+        ],
+        "rerank": [
+          "struct.error",
+          "asyncio.LimitOverrunError",
+          "BufferError",
+          "httpx.ReadError",
+          "binascii.Error",
+          "tarfile.HeaderError",
+          "httpx.DecodingError",
+          "tarfile.StreamError",
+          "re.error",
+          "BytesWarning"
+        ]
+      }
+    },
+    {
+      "case": "binascii-error",
+      "target": "binascii.Error",
+      "rankings": {
+        "bm25": [
+          "binascii.Error",
+          "IndentationError",
+          "binascii.Incomplete",
+          "csv.Error",
+          "re.error",
+          "configparser.Error",
+          "zipfile.BadZipFile",
+          "httpx.ProxyError",
+          "UnicodeEncodeError",
+          "UnicodeDecodeError"
+        ],
+        "vector": [
+          "binascii.Error",
+          "binascii.Incomplete",
+          "TabError",
+          "zipfile.LargeZipFile",
+          "tarfile.CompressionError",
+          "BufferError",
+          "httpx.DecodingError",
+          "tarfile.HeaderError",
+          "httpx.InvalidURL",
+          "IndexError"
+        ],
+        "hybrid": [
+          "binascii.Error",
+          "IndentationError",
+          "binascii.Incomplete",
+          "csv.Error",
+          "re.error",
+          "configparser.Error",
+          "zipfile.BadZipFile",
+          "httpx.ProxyError",
+          "UnicodeEncodeError",
+          "UnicodeDecodeError"
+        ],
+        "rerank": [
+          "binascii.Error",
+          "binascii.Incomplete",
+          "httpx.DecodingError",
+          "UnicodeDecodeError",
+          "BufferError",
+          "re.error",
+          "tarfile.CompressionError",
+          "csv.Error",
+          "tarfile.HeaderError",
+          "IndexError"
+        ]
+      }
+    },
+    {
+      "case": "pickle-picklingerror",
+      "target": "pickle.PicklingError",
+      "rankings": {
+        "bm25": [
+          "pickle.PicklingError",
+          "pickle.PickleError",
+          "AttributeError",
+          "LookupError",
+          "ipaddress.AddressValueError",
+          "httpx.CookieConflict",
+          "TimeoutError",
+          "ipaddress.NetmaskValueError",
+          "BlockingIOError",
+          "ChildProcessError"
+        ],
+        "vector": [
+          "pickle.PickleError",
+          "httpx.WriteError",
+          "pickle.UnpicklingError",
+          "httpx.ReadError",
+          "pickle.PicklingError",
+          "BufferError",
+          "httpx.ConnectError",
+          "LookupError",
+          "httpx.DecodingError",
+          "httpx.ResponseNotRead"
+        ],
+        "hybrid": [
+          "pickle.PicklingError",
+          "pickle.PickleError",
+          "AttributeError",
+          "LookupError",
+          "ipaddress.AddressValueError",
+          "httpx.CookieConflict",
+          "TimeoutError",
+          "ipaddress.NetmaskValueError",
+          "BlockingIOError",
+          "ChildProcessError"
+        ],
+        "rerank": [
+          "pickle.PicklingError",
+          "pickle.UnpicklingError",
+          "pickle.PickleError",
+          "LookupError",
+          "AttributeError",
+          "httpx.DecodingError",
+          "httpx.ReadError",
+          "ChildProcessError",
+          "httpx.WriteError",
+          "BufferError"
+        ]
+      }
+    },
+    {
+      "case": "csv-error",
+      "target": "csv.Error",
+      "rankings": {
+        "bm25": [
+          "csv.Error",
+          "EOFError",
+          "UnicodeError",
+          "statistics.StatisticsError",
+          "FutureWarning",
+          "binascii.Incomplete",
+          "BrokenPipeError",
+          "httpx.ReadError",
+          "httpx.WriteError",
+          "sqlite3.DataError"
+        ],
+        "vector": [
+          "httpx.ReadError",
+          "csv.Error",
+          "asyncio.IncompleteReadError",
+          "binascii.Incomplete",
+          "httpx.InvalidURL",
+          "EOFError",
+          "httpx.ReadTimeout",
+          "httpx.CloseError",
+          "httpx.ResponseNotRead",
+          "httpx.RequestNotRead"
+        ],
+        "hybrid": [
+          "csv.Error",
+          "EOFError",
+          "UnicodeError",
+          "statistics.StatisticsError",
+          "FutureWarning",
+          "binascii.Incomplete",
+          "BrokenPipeError",
+          "httpx.ReadError",
+          "httpx.WriteError",
+          "sqlite3.DataError"
+        ],
+        "rerank": [
+          "csv.Error",
+          "EOFError",
+          "asyncio.IncompleteReadError",
+          "binascii.Incomplete",
+          "UnicodeError",
+          "httpx.ReadError",
+          "sqlite3.DataError",
+          "httpx.ResponseNotRead",
+          "httpx.RequestNotRead",
+          "httpx.WriteError"
+        ]
+      }
+    },
+    {
+      "case": "httpx-httpstatuserror",
+      "target": "httpx.HTTPStatusError",
+      "rankings": {
+        "bm25": [
+          "httpx.HTTPError",
+          "httpx.HTTPStatusError",
+          "httpx.RemoteProtocolError",
+          "httpx.LocalProtocolError",
+          "httpx.StreamError",
+          "sqlite3.OperationalError",
+          "httpx.InvalidURL",
+          "subprocess.CalledProcessError",
+          "httpx.UnsupportedProtocol",
+          "ReferenceError"
+        ],
+        "vector": [
+          "httpx.HTTPStatusError",
+          "httpx.ReadError",
+          "httpx.HTTPError",
+          "httpx.ConnectError",
+          "httpx.RequestNotRead",
+          "httpx.ResponseNotRead",
+          "httpx.StreamError",
+          "httpx.WriteError",
+          "httpx.TimeoutException",
+          "httpx.ConnectTimeout"
+        ],
+        "hybrid": [
+          "httpx.HTTPError",
+          "httpx.HTTPStatusError",
+          "httpx.RemoteProtocolError",
+          "httpx.LocalProtocolError",
+          "httpx.StreamError",
+          "sqlite3.OperationalError",
+          "httpx.InvalidURL",
+          "subprocess.CalledProcessError",
+          "httpx.UnsupportedProtocol",
+          "ReferenceError"
+        ],
+        "rerank": [
+          "httpx.HTTPStatusError",
+          "httpx.HTTPError",
+          "httpx.ConnectError",
+          "httpx.RemoteProtocolError",
+          "httpx.WriteError",
+          "httpx.ReadError",
+          "httpx.InvalidURL",
+          "httpx.LocalProtocolError",
+          "httpx.ConnectTimeout",
+          "httpx.ResponseNotRead"
+        ]
+      }
+    },
+    {
+      "case": "httpx-invalidurl",
+      "target": "httpx.InvalidURL",
+      "rankings": {
+        "bm25": [
+          "httpx.InvalidURL",
+          "httpx.StreamError",
+          "gzip.BadGzipFile",
+          "tarfile.HeaderError",
+          "tarfile.ReadError",
+          "asyncio.InvalidStateError",
+          "LookupError",
+          "httpx.TooManyRedirects",
+          "httpx.ProtocolError",
+          "httpx.ConnectError"
+        ],
+        "vector": [
+          "httpx.InvalidURL",
+          "httpx.ConnectError",
+          "httpx.ReadError",
+          "httpx.ProtocolError",
+          "httpx.CloseError",
+          "httpx.WriteError",
+          "httpx.DecodingError",
+          "httpx.RemoteProtocolError",
+          "ipaddress.AddressValueError",
+          "httpx.ConnectTimeout"
+        ],
+        "hybrid": [
+          "httpx.InvalidURL",
+          "httpx.StreamError",
+          "gzip.BadGzipFile",
+          "tarfile.HeaderError",
+          "tarfile.ReadError",
+          "asyncio.InvalidStateError",
+          "LookupError",
+          "httpx.TooManyRedirects",
+          "httpx.ProtocolError",
+          "httpx.ConnectError"
+        ],
+        "rerank": [
+          "httpx.InvalidURL",
+          "httpx.ProtocolError",
+          "httpx.RemoteProtocolError",
+          "httpx.ConnectError",
+          "ipaddress.AddressValueError",
+          "httpx.ReadError",
+          "httpx.DecodingError",
+          "httpx.WriteError",
+          "httpx.TooManyRedirects",
+          "httpx.CloseError"
+        ]
+      }
+    },
+    {
+      "case": "httpx-unsupportedprotocol",
+      "target": "httpx.UnsupportedProtocol",
+      "rankings": {
+        "bm25": [
+          "httpx.UnsupportedProtocol",
+          "httpx.HTTPError",
+          "httpx.RemoteProtocolError",
+          "httpx.StreamClosed",
+          "httpx.InvalidURL",
+          "httpx.ProtocolError",
+          "httpx.HTTPStatusError",
+          "httpx.LocalProtocolError",
+          "httpx.StreamError",
+          "httpx.TimeoutException"
+        ],
+        "vector": [
+          "httpx.UnsupportedProtocol",
+          "httpx.ProtocolError",
+          "httpx.RemoteProtocolError",
+          "httpx.ReadError",
+          "httpx.ConnectError",
+          "httpx.WriteError",
+          "httpx.LocalProtocolError",
+          "httpx.RequestNotRead",
+          "httpx.InvalidURL",
+          "httpx.ResponseNotRead"
+        ],
+        "hybrid": [
+          "httpx.UnsupportedProtocol",
+          "httpx.HTTPError",
+          "httpx.RemoteProtocolError",
+          "httpx.StreamClosed",
+          "httpx.InvalidURL",
+          "httpx.ProtocolError",
+          "httpx.HTTPStatusError",
+          "httpx.LocalProtocolError",
+          "httpx.StreamError",
+          "httpx.TimeoutException"
+        ],
+        "rerank": [
+          "httpx.UnsupportedProtocol",
+          "httpx.RemoteProtocolError",
+          "httpx.InvalidURL",
+          "httpx.ProtocolError",
+          "httpx.LocalProtocolError",
+          "httpx.HTTPError",
+          "httpx.HTTPStatusError",
+          "httpx.ConnectError",
+          "httpx.WriteError",
+          "httpx.ReadError"
+        ]
+      }
+    },
+    {
+      "case": "httpx-responsenotread",
+      "target": "httpx.ResponseNotRead",
+      "rankings": {
+        "bm25": [
+          "httpx.ResponseNotRead",
+          "httpx.RequestNotRead",
+          "httpx.StreamClosed",
+          "httpx.StreamConsumed",
+          "httpx.CookieConflict",
+          "PermissionError",
+          "httpx.DecodingError",
+          "httpx.HTTPStatusError",
+          "httpx.UnsupportedProtocol",
+          "httpx.HTTPError"
+        ],
+        "vector": [
+          "httpx.ResponseNotRead",
+          "httpx.RequestNotRead",
+          "httpx.StreamClosed",
+          "httpx.ReadError",
+          "httpx.StreamConsumed",
+          "httpx.ReadTimeout",
+          "asyncio.IncompleteReadError",
+          "httpx.WriteError",
+          "httpx.StreamError",
+          "httpx.DecodingError"
+        ],
+        "hybrid": [
+          "httpx.ResponseNotRead",
+          "httpx.RequestNotRead",
+          "httpx.StreamClosed",
+          "httpx.StreamConsumed",
+          "httpx.CookieConflict",
+          "PermissionError",
+          "httpx.DecodingError",
+          "httpx.HTTPStatusError",
+          "httpx.UnsupportedProtocol",
+          "httpx.HTTPError"
+        ],
+        "rerank": [
+          "httpx.ResponseNotRead",
+          "httpx.RequestNotRead",
+          "httpx.StreamConsumed",
+          "httpx.StreamClosed",
+          "httpx.StreamError",
+          "httpx.ReadError",
+          "httpx.HTTPStatusError",
+          "asyncio.IncompleteReadError",
+          "httpx.HTTPError",
+          "httpx.DecodingError"
+        ]
+      }
+    },
+    {
+      "case": "httpx-requestnotread",
+      "target": "httpx.RequestNotRead",
+      "rankings": {
+        "bm25": [
+          "httpx.RequestNotRead",
+          "httpx.ResponseNotRead",
+          "httpx.StreamClosed",
+          "httpx.StreamConsumed",
+          "httpx.UnsupportedProtocol",
+          "PermissionError",
+          "httpx.RequestError",
+          "httpx.CookieConflict",
+          "httpx.HTTPError",
+          "EOFError"
+        ],
+        "vector": [
+          "httpx.RequestNotRead",
+          "httpx.ResponseNotRead",
+          "httpx.ReadError",
+          "httpx.StreamClosed",
+          "httpx.ReadTimeout",
+          "httpx.StreamConsumed",
+          "httpx.StreamError",
+          "httpx.WriteError",
+          "asyncio.IncompleteReadError",
+          "httpx.UnsupportedProtocol"
+        ],
+        "hybrid": [
+          "httpx.RequestNotRead",
+          "httpx.ResponseNotRead",
+          "httpx.StreamClosed",
+          "httpx.StreamConsumed",
+          "httpx.UnsupportedProtocol",
+          "PermissionError",
+          "httpx.RequestError",
+          "httpx.CookieConflict",
+          "httpx.HTTPError",
+          "EOFError"
+        ],
+        "rerank": [
+          "httpx.RequestNotRead",
+          "httpx.ResponseNotRead",
+          "httpx.StreamConsumed",
+          "httpx.StreamError",
+          "httpx.StreamClosed",
+          "httpx.RequestError",
+          "httpx.ReadError",
+          "httpx.HTTPError",
+          "asyncio.IncompleteReadError",
+          "httpx.WriteError"
+        ]
+      }
+    },
+    {
+      "case": "httpx-cookieconflict",
+      "target": "httpx.CookieConflict",
+      "rankings": {
+        "bm25": [
+          "httpx.CookieConflict",
+          "httpx.NetworkError",
+          "configparser.DuplicateSectionError",
+          "ProcessLookupError",
+          "NameError",
+          "configparser.InterpolationMissingOptionError",
+          "FileNotFoundError",
+          "ImportError",
+          "zipfile.BadZipfile",
+          "tarfile.AbsolutePathError"
+        ],
+        "vector": [
+          "httpx.CookieConflict",
+          "httpx.TooManyRedirects",
+          "httpx.ReadError",
+          "httpx.StreamConsumed",
+          "httpx.InvalidURL",
+          "configparser.DuplicateSectionError",
+          "httpx.ConnectError",
+          "NameError",
+          "configparser.DuplicateOptionError",
+          "httpx.RequestNotRead"
+        ],
+        "hybrid": [
+          "httpx.CookieConflict",
+          "httpx.NetworkError",
+          "configparser.DuplicateSectionError",
+          "ProcessLookupError",
+          "NameError",
+          "configparser.InterpolationMissingOptionError",
+          "FileNotFoundError",
+          "ImportError",
+          "zipfile.BadZipfile",
+          "tarfile.AbsolutePathError"
+        ],
+        "rerank": [
+          "httpx.CookieConflict",
+          "httpx.ReadError",
+          "httpx.NetworkError",
+          "configparser.DuplicateOptionError",
+          "httpx.TooManyRedirects",
+          "configparser.DuplicateSectionError",
+          "httpx.InvalidURL",
+          "httpx.RequestNotRead",
+          "httpx.ConnectError",
+          "NameError"
+        ]
+      }
+    },
+    {
+      "case": "httpx-streamconsumed",
+      "target": "httpx.StreamConsumed",
+      "rankings": {
+        "bm25": [
+          "httpx.StreamConsumed",
+          "httpx.StreamClosed",
+          "httpx.ResponseNotRead",
+          "httpx.RequestNotRead",
+          "httpx.DecodingError",
+          "httpx.HTTPError",
+          "httpx.UnsupportedProtocol",
+          "httpx.StreamError",
+          "TypeError",
+          "NameError"
+        ],
+        "vector": [
+          "httpx.StreamConsumed",
+          "httpx.StreamClosed",
+          "httpx.ResponseNotRead",
+          "httpx.RequestNotRead",
+          "httpx.ReadTimeout",
+          "httpx.StreamError",
+          "httpx.TooManyRedirects",
+          "httpx.ReadError",
+          "httpx.PoolTimeout",
+          "httpx.RemoteProtocolError"
+        ],
+        "hybrid": [
+          "httpx.StreamConsumed",
+          "httpx.StreamClosed",
+          "httpx.ResponseNotRead",
+          "httpx.RequestNotRead",
+          "httpx.DecodingError",
+          "httpx.HTTPError",
+          "httpx.UnsupportedProtocol",
+          "httpx.StreamError",
+          "TypeError",
+          "NameError"
+        ],
+        "rerank": [
+          "httpx.StreamConsumed",
+          "httpx.ResponseNotRead",
+          "httpx.RequestNotRead",
+          "httpx.StreamClosed",
+          "httpx.StreamError",
+          "httpx.TooManyRedirects",
+          "httpx.HTTPError",
+          "httpx.RemoteProtocolError",
+          "httpx.ReadError",
+          "httpx.DecodingError"
+        ]
+      }
+    }
+  ]
+}

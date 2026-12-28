@@ -1,0 +1,37 @@
+services:
+  redis:
+    image: redis:7-alpine
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - repilot_redis_data:/data
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: repilot
+      POSTGRES_USER: repilot
+      POSTGRES_PASSWORD: repilot
+    ports:
+      - "5432:5432"
+    volumes:
+      - repilot_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U repilot -d repilot"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - repilot_qdrant_data:/qdrant/storage
+
+volumes:
+  repilot_postgres_data:
+  repilot_qdrant_data:
+  repilot_redis_data:

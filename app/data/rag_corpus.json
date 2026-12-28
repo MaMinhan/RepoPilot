@@ -1,0 +1,622 @@
+{
+  "argparse.ArgumentError": {
+    "url": "https://docs.python.org/3.12/library/argparse.html#argparse.ArgumentError",
+    "text": "An error from creating or using an argument (optional or positional). The string value of this exception is the message, augmented with information about the argument that caused it."
+  },
+  "argparse.ArgumentTypeError": {
+    "url": "https://docs.python.org/3.12/library/argparse.html#argparse.ArgumentTypeError",
+    "text": "Raised when something goes wrong converting a command line string to a type."
+  },
+  "asyncio.TimeoutError": {
+    "url": "https://docs.python.org/3.12/library/asyncio-exceptions.html#asyncio.TimeoutError",
+    "text": "A deprecated alias of TimeoutError, raised when the operation has exceeded the given deadline."
+  },
+  "asyncio.CancelledError": {
+    "url": "https://docs.python.org/3.12/library/asyncio-exceptions.html#asyncio.CancelledError",
+    "text": "The operation has been cancelled. This exception can be caught to perform custom operations when asyncio Tasks are cancelled. In almost all situations the exception must be re-raised."
+  },
+  "asyncio.InvalidStateError": {
+    "url": "https://docs.python.org/3.12/library/asyncio-exceptions.html#asyncio.InvalidStateError",
+    "text": "Invalid internal state of Task or Future. Can be raised in situations like setting a result value for a Future object that already has a result value set."
+  },
+  "asyncio.SendfileNotAvailableError": {
+    "url": "https://docs.python.org/3.12/library/asyncio-exceptions.html#asyncio.SendfileNotAvailableError",
+    "text": "The “sendfile” syscall is not available for the given socket or file type. A subclass of RuntimeError."
+  },
+  "asyncio.IncompleteReadError": {
+    "url": "https://docs.python.org/3.12/library/asyncio-exceptions.html#asyncio.IncompleteReadError",
+    "text": "The requested read operation did not complete fully. Raised by the asyncio stream APIs. This exception is a subclass of EOFError."
+  },
+  "asyncio.LimitOverrunError": {
+    "url": "https://docs.python.org/3.12/library/asyncio-exceptions.html#asyncio.LimitOverrunError",
+    "text": "Reached the buffer size limit while looking for a separator. Raised by the asyncio stream APIs."
+  },
+  "binascii.Error": {
+    "url": "https://docs.python.org/3.12/library/base64.html#base64.b64decode",
+    "text": "A binascii.Error exception is raised if s is incorrectly padded."
+  },
+  "binascii.Incomplete": {
+    "url": "https://docs.python.org/3.12/library/binascii.html#binascii.Incomplete",
+    "text": "Exception raised on incomplete data. These are usually not programming errors, but may be handled by reading a little more data and trying again."
+  },
+  "configparser.Error": {
+    "url": "https://docs.python.org/3.12/library/configparser.html#configparser.Error",
+    "text": "Base class for all other configparser exceptions."
+  },
+  "configparser.NoSectionError": {
+    "url": "https://docs.python.org/3.12/library/configparser.html#configparser.NoSectionError",
+    "text": "Exception raised when a specified section is not found."
+  },
+  "configparser.DuplicateSectionError": {
+    "url": "https://docs.python.org/3.12/library/configparser.html#configparser.DuplicateSectionError",
+    "text": "Exception raised if add_section() is called with the name of a section that is already present or in strict parsers when a section if found more than once in a single input file, string or dictionary."
+  },
+  "configparser.DuplicateOptionError": {
+    "url": "https://docs.python.org/3.12/library/configparser.html#configparser.DuplicateOptionError",
+    "text": "Exception raised by strict parsers if a single option appears twice during reading from a single file, string or dictionary. This catches misspellings and case sensitivity-related errors, e.g. a dictionary may have two keys representing the same case-insensitive configuration key."
+  },
+  "configparser.NoOptionError": {
+    "url": "https://docs.python.org/3.12/library/configparser.html#configparser.NoOptionError",
+    "text": "Exception raised when a specified option is not found in the specified section."
+  },
+  "configparser.InterpolationError": {
+    "url": "https://docs.python.org/3.12/library/configparser.html#configparser.InterpolationError",
+    "text": "Base class for exceptions raised when problems occur performing string interpolation."
+  },
+  "configparser.InterpolationDepthError": {
+    "url": "https://docs.python.org/3.12/library/configparser.html#configparser.InterpolationDepthError",
+    "text": "Exception raised when string interpolation cannot be completed because the number of iterations exceeds MAX_INTERPOLATION_DEPTH. Subclass of InterpolationError."
+  },
+  "configparser.InterpolationMissingOptionError": {
+    "url": "https://docs.python.org/3.12/library/configparser.html#configparser.InterpolationMissingOptionError",
+    "text": "Exception raised when an option referenced from a value does not exist. Subclass of InterpolationError."
+  },
+  "configparser.InterpolationSyntaxError": {
+    "url": "https://docs.python.org/3.12/library/configparser.html#configparser.InterpolationSyntaxError",
+    "text": "Exception raised when the source text into which substitutions are made does not conform to the required syntax. Subclass of InterpolationError."
+  },
+  "configparser.MissingSectionHeaderError": {
+    "url": "https://docs.python.org/3.12/library/configparser.html#configparser.MissingSectionHeaderError",
+    "text": "Exception raised when attempting to parse a file which has no section headers."
+  },
+  "configparser.ParsingError": {
+    "url": "https://docs.python.org/3.12/library/configparser.html#configparser.ParsingError",
+    "text": "Exception raised when errors occur attempting to parse a file."
+  },
+  "csv.Error": {
+    "url": "https://docs.python.org/3.12/library/csv.html#csv.Dialect.strict",
+    "text": "When True, raise exception Error on bad CSV input. The default is False."
+  },
+  "BaseException": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#BaseException",
+    "text": "The base class for all built-in exceptions. It is not meant to be directly inherited by user-defined classes (for that, use Exception). If str() is called on an instance of this class, the representation of the argument(s) to the instance are returned, or the empty string when there were no arguments."
+  },
+  "Exception": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#Exception",
+    "text": "All built-in, non-system-exiting exceptions are derived from this class. All user-defined exceptions should also be derived from this class."
+  },
+  "ArithmeticError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#ArithmeticError",
+    "text": "The base class for those built-in exceptions that are raised for various arithmetic errors: OverflowError, ZeroDivisionError, FloatingPointError."
+  },
+  "BufferError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#BufferError",
+    "text": "Raised when a buffer related operation cannot be performed."
+  },
+  "LookupError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#LookupError",
+    "text": "The base class for the exceptions that are raised when a key or index used on a mapping or sequence is invalid: IndexError, KeyError. This can be raised directly by codecs.lookup()."
+  },
+  "AssertionError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#AssertionError",
+    "text": "Raised when an assert statement fails."
+  },
+  "AttributeError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#AttributeError",
+    "text": "Raised when an attribute reference (see Attribute references) or assignment fails. (When an object does not support attribute references or attribute assignments at all, TypeError is raised.) The name and obj attributes can be set using keyword-only arguments to the constructor. When set they represent the name of the attribute that was attempted to be accessed and the object that was accessed for said attribute, respectively."
+  },
+  "EOFError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#EOFError",
+    "text": "Raised when the input() function hits an end-of-file condition (EOF) without reading any data. (N.B.: the io.IOBase.read() and io.IOBase.readline() methods return an empty string when they hit EOF.)"
+  },
+  "GeneratorExit": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#GeneratorExit",
+    "text": "Raised when a generator or coroutine is closed; see generator.close() and coroutine.close(). It directly inherits from BaseException instead of Exception since it is technically not an error."
+  },
+  "ImportError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#ImportError",
+    "text": "Raised when the import statement has troubles trying to load a module. Also raised when the “from list” in from ... import has a name that cannot be found. The optional name and path keyword-only arguments set the corresponding attributes:"
+  },
+  "ModuleNotFoundError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#ModuleNotFoundError",
+    "text": "A subclass of ImportError which is raised by import when a module could not be located. It is also raised when None is found in sys.modules."
+  },
+  "IndexError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#IndexError",
+    "text": "Raised when a sequence subscript is out of range. (Slice indices are silently truncated to fall in the allowed range; if an index is not an integer, TypeError is raised.)"
+  },
+  "KeyError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#KeyError",
+    "text": "Raised when a mapping (dictionary) key is not found in the set of existing keys."
+  },
+  "KeyboardInterrupt": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#KeyboardInterrupt",
+    "text": "Raised when the user hits the interrupt key (normally Control-C or Delete). During execution, a check for interrupts is made regularly. The exception inherits from BaseException so as to not be accidentally caught by code that catches Exception and thus prevent the interpreter from exiting."
+  },
+  "MemoryError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#MemoryError",
+    "text": "Raised when an operation runs out of memory but the situation may still be rescued (by deleting some objects). The associated value is a string indicating what kind of (internal) operation ran out of memory. Note that because of the underlying memory management architecture (C’s malloc() function), the interpreter may not always be able to completely recover from this situation; it nevertheless raises an exception so that a stack traceback can be printed, in case a run-away program was the cause."
+  },
+  "NameError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#NameError",
+    "text": "Raised when a local or global name is not found. This applies only to unqualified names. The associated value is an error message that includes the name that could not be found. The name attribute can be set using a keyword-only argument to the constructor. When set it represent the name of the variable that was attempted to be accessed."
+  },
+  "NotImplementedError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#NotImplementedError",
+    "text": "This exception is derived from RuntimeError. In user defined base classes, abstract methods should raise this exception when they require derived classes to override the method, or while the class is being developed to indicate that the real implementation still needs to be added."
+  },
+  "OSError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#OSError",
+    "text": "This exception is raised when a system function returns a system-related error, including I/O failures such as “file not found” or “disk full” (not for illegal argument types or other incidental errors). The second form of the constructor sets the corresponding attributes, described below. The attributes default to None if not specified. For backwards compatibility, if three arguments are passed, the args attribute contains only a 2-tuple of the first two constructor arguments. The constructor often actually returns a subclass of OSError, as described in OS exceptions below. The particular subclass depends on the final errno value. This behaviour only occurs when constructing OSError directly or via an alias, and is not inherited when subclassing."
+  },
+  "OverflowError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#OverflowError",
+    "text": "Raised when the result of an arithmetic operation is too large to be represented. This cannot occur for integers (which would rather raise MemoryError than give up). However, for historical reasons, OverflowError is sometimes raised for integers that are outside a required range. Because of the lack of standardization of floating-point exception handling in C, most floating-point operations are not checked."
+  },
+  "RecursionError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#RecursionError",
+    "text": "This exception is derived from RuntimeError. It is raised when the interpreter detects that the maximum recursion depth (see sys.getrecursionlimit()) is exceeded."
+  },
+  "ReferenceError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#ReferenceError",
+    "text": "This exception is raised when a weak reference proxy, created by the weakref.proxy() function, is used to access an attribute of the referent after it has been garbage collected. For more information on weak references, see the weakref module."
+  },
+  "RuntimeError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#RuntimeError",
+    "text": "Raised when an error is detected that doesn’t fall in any of the other categories. The associated value is a string indicating what precisely went wrong."
+  },
+  "StopIteration": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#StopIteration",
+    "text": "Raised by built-in function next() and an iterator's __next__() method to signal that there are no further items produced by the iterator. When a generator or coroutine function returns, a new StopIteration instance is raised, and the value returned by the function is used as the value parameter to the constructor of the exception. If a generator code directly or indirectly raises StopIteration, it is converted into a RuntimeError (retaining the StopIteration as the new exception’s cause)."
+  },
+  "StopAsyncIteration": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#StopAsyncIteration",
+    "text": "Must be raised by __anext__() method of an asynchronous iterator object to stop the iteration."
+  },
+  "SyntaxError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#SyntaxError",
+    "text": "Raised when the parser encounters a syntax error. This may occur in an import statement, in a call to the built-in functions compile(), exec(), or eval(), or when reading the initial script or standard input (also interactively). The str() of the exception instance returns only the error message. Details is a tuple whose members are also available as separate attributes. For errors in f-string fields, the message is prefixed by “f-string: ” and the offsets are offsets in a text constructed from the replacement expression. For example, compiling f’Bad {a b} field’ results in this args attribute: (‘f-string: …’, (‘’, 1, 2, ‘(a b)n’, 1, 5))."
+  },
+  "IndentationError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#IndentationError",
+    "text": "Base class for syntax errors related to incorrect indentation. This is a subclass of SyntaxError."
+  },
+  "TabError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#TabError",
+    "text": "Raised when indentation contains an inconsistent use of tabs and spaces. This is a subclass of IndentationError."
+  },
+  "SystemError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#SystemError",
+    "text": "Raised when the interpreter finds an internal error, but the situation does not look so serious to cause it to abandon all hope. The associated value is a string indicating what went wrong (in low-level terms). In CPython, this could be raised by incorrectly using Python’s C API, such as returning a NULL value without an exception set. If you’re confident that this exception wasn’t your fault, or the fault of a package you’re using, you should report this to the author or maintainer of your Python interpreter. Be sure to report the version of the Python interpreter (sys.version; it is also printed at the start of an interactive Python session), the exact error message (the exception’s associated value) and if possible the source of the program that triggered the error."
+  },
+  "SystemExit": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#SystemExit",
+    "text": "This exception is raised by the sys.exit() function. It inherits from BaseException instead of Exception so that it is not accidentally caught by code that catches Exception. This allows the exception to properly propagate up and cause the interpreter to exit. When it is not handled, the Python interpreter exits; no stack traceback is printed. The constructor accepts the same optional argument passed to sys.exit(). If the value is an integer, it specifies the system exit status (passed to C’s exit() function); if it is None, the exit status is zero; if it has another type (such as a string), the object’s value is printed and the exit status is one. A call to sys.exit() is translated into an exception so that clean-up handlers (finally clauses of try statements) can be executed, and so that a debugger can execute a script without running the risk of losing control. The os._exit() function can be used if it is absolutely positively necess"
+  },
+  "TypeError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#TypeError",
+    "text": "Raised when an operation or function is applied to an object of inappropriate type. The associated value is a string giving details about the type mismatch. This exception may be raised by user code to indicate that an attempted operation on an object is not supported, and is not meant to be. If an object is meant to support a given operation but has not yet provided an implementation, NotImplementedError is the proper exception to raise. Passing arguments of the wrong type (e.g. passing a list when an int is expected) should result in a TypeError, but passing arguments with the wrong value (e.g. a number outside expected boundaries) should result in a ValueError."
+  },
+  "UnboundLocalError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#UnboundLocalError",
+    "text": "Raised when a reference is made to a local variable in a function or method, but no value has been bound to that variable. This is a subclass of NameError."
+  },
+  "UnicodeError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#UnicodeError",
+    "text": "Raised when a Unicode-related encoding or decoding error occurs. It is a subclass of ValueError. UnicodeError has attributes that describe the encoding or decoding error. For example, err.object[err.start:err.end] gives the particular invalid input that the codec failed on."
+  },
+  "UnicodeEncodeError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#UnicodeEncodeError",
+    "text": "Raised when a Unicode-related error occurs during encoding. It is a subclass of UnicodeError."
+  },
+  "UnicodeDecodeError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#UnicodeDecodeError",
+    "text": "Raised when a Unicode-related error occurs during decoding. It is a subclass of UnicodeError."
+  },
+  "UnicodeTranslateError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#UnicodeTranslateError",
+    "text": "Raised when a Unicode-related error occurs during translating. It is a subclass of UnicodeError."
+  },
+  "ValueError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#ValueError",
+    "text": "Raised when an operation or function receives an argument that has the right type but an inappropriate value, and the situation is not described by a more precise exception such as IndexError."
+  },
+  "ZeroDivisionError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#ZeroDivisionError",
+    "text": "Raised when the second argument of a division or modulo operation is zero. The associated value is a string indicating the type of the operands and the operation."
+  },
+  "WindowsError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#WindowsError",
+    "text": "Only available on Windows."
+  },
+  "BlockingIOError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#BlockingIOError",
+    "text": "Raised when an operation would block on an object (e.g. socket) set for non-blocking operation. Corresponds to errno EAGAIN, EALREADY, EWOULDBLOCK and EINPROGRESS. In addition to those of OSError, BlockingIOError can have one more attribute:"
+  },
+  "ChildProcessError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#ChildProcessError",
+    "text": "Raised when an operation on a child process failed. Corresponds to errno ECHILD."
+  },
+  "ConnectionError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#ConnectionError",
+    "text": "A base class for connection-related issues. Subclasses are BrokenPipeError, ConnectionAbortedError, ConnectionRefusedError and ConnectionResetError."
+  },
+  "BrokenPipeError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#BrokenPipeError",
+    "text": "A subclass of ConnectionError, raised when trying to write on a pipe while the other end has been closed, or trying to write on a socket which has been shutdown for writing. Corresponds to errno EPIPE and ESHUTDOWN."
+  },
+  "ConnectionAbortedError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#ConnectionAbortedError",
+    "text": "A subclass of ConnectionError, raised when a connection attempt is aborted by the peer. Corresponds to errno ECONNABORTED."
+  },
+  "ConnectionRefusedError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#ConnectionRefusedError",
+    "text": "A subclass of ConnectionError, raised when a connection attempt is refused by the peer. Corresponds to errno ECONNREFUSED."
+  },
+  "ConnectionResetError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#ConnectionResetError",
+    "text": "A subclass of ConnectionError, raised when a connection is reset by the peer. Corresponds to errno ECONNRESET."
+  },
+  "FileExistsError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#FileExistsError",
+    "text": "Raised when trying to create a file or directory which already exists. Corresponds to errno EEXIST."
+  },
+  "FileNotFoundError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#FileNotFoundError",
+    "text": "Raised when a file or directory is requested but doesn’t exist. Corresponds to errno ENOENT."
+  },
+  "InterruptedError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#InterruptedError",
+    "text": "Raised when a system call is interrupted by an incoming signal. Corresponds to errno EINTR."
+  },
+  "IsADirectoryError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#IsADirectoryError",
+    "text": "Raised when a file operation (such as os.remove()) is requested on a directory. Corresponds to errno EISDIR."
+  },
+  "NotADirectoryError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#NotADirectoryError",
+    "text": "Raised when a directory operation (such as os.listdir()) is requested on something which is not a directory. On most POSIX platforms, it may also be raised if an operation attempts to open or traverse a non-directory file as if it were a directory. Corresponds to errno ENOTDIR."
+  },
+  "PermissionError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#PermissionError",
+    "text": "Raised when trying to run an operation without the adequate access rights - for example filesystem permissions. Corresponds to errno EACCES, EPERM, and ENOTCAPABLE."
+  },
+  "ProcessLookupError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#ProcessLookupError",
+    "text": "Raised when a given process doesn’t exist. Corresponds to errno ESRCH."
+  },
+  "TimeoutError": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#TimeoutError",
+    "text": "Raised when a system function timed out at the system level. Corresponds to errno ETIMEDOUT."
+  },
+  "Warning": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#Warning",
+    "text": "Base class for warning categories."
+  },
+  "UserWarning": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#UserWarning",
+    "text": "Base class for warnings generated by user code."
+  },
+  "DeprecationWarning": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#DeprecationWarning",
+    "text": "Base class for warnings about deprecated features when those warnings are intended for other Python developers. Ignored by the default warning filters, except in the __main__ module (PEP 565). Enabling the Python Development Mode shows this warning. The deprecation policy is described in PEP 387."
+  },
+  "PendingDeprecationWarning": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#PendingDeprecationWarning",
+    "text": "Base class for warnings about features which are obsolete and expected to be deprecated in the future, but are not deprecated at the moment. This class is rarely used as emitting a warning about a possible upcoming deprecation is unusual, and DeprecationWarning is preferred for already active deprecations. Ignored by the default warning filters. Enabling the Python Development Mode shows this warning. The deprecation policy is described in PEP 387."
+  },
+  "SyntaxWarning": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#SyntaxWarning",
+    "text": "Base class for warnings about dubious syntax."
+  },
+  "RuntimeWarning": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#RuntimeWarning",
+    "text": "Base class for warnings about dubious runtime behavior."
+  },
+  "FutureWarning": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#FutureWarning",
+    "text": "Base class for warnings about deprecated features when those warnings are intended for end users of applications that are written in Python."
+  },
+  "ImportWarning": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#ImportWarning",
+    "text": "Base class for warnings about probable mistakes in module imports. Ignored by the default warning filters. Enabling the Python Development Mode shows this warning."
+  },
+  "UnicodeWarning": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#UnicodeWarning",
+    "text": "Base class for warnings related to Unicode."
+  },
+  "EncodingWarning": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#EncodingWarning",
+    "text": "Base class for warnings related to encodings. See Opt-in EncodingWarning for details."
+  },
+  "BytesWarning": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#BytesWarning",
+    "text": "Base class for warnings related to bytes and bytearray."
+  },
+  "ResourceWarning": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#ResourceWarning",
+    "text": "Base class for warnings related to resource usage. Ignored by the default warning filters. Enabling the Python Development Mode shows this warning."
+  },
+  "BaseExceptionGroup": {
+    "url": "https://docs.python.org/3.12/library/exceptions.html#BaseExceptionGroup",
+    "text": "Both of these exception types wrap the exceptions in the sequence excs. The msg parameter must be a string. The difference between the two classes is that BaseExceptionGroup extends BaseException and it can wrap any exception, while ExceptionGroup extends Exception and it can only wrap subclasses of Exception. This design is so that except Exception catches an ExceptionGroup but not BaseExceptionGroup. The BaseExceptionGroup constructor returns an ExceptionGroup rather than a BaseExceptionGroup if all contained exceptions are Exception instances, so it can be used to make the selection automatic. The ExceptionGroup constructor, on the other hand, raises a TypeError if any contained exception is not an Exception subclass. Note that BaseExceptionGroup defines __new__(), so subclasses that need a different constructor signature need to override that rather than __init__(). For example, the following defines an exception group subclass whic"
+  },
+  "gzip.BadGzipFile": {
+    "url": "https://docs.python.org/3.12/library/gzip.html#gzip.BadGzipFile",
+    "text": "An exception raised for invalid gzip files. It inherits from OSError. EOFError and zlib.error can also be raised for invalid gzip files."
+  },
+  "ipaddress.AddressValueError": {
+    "url": "https://docs.python.org/3.12/library/ipaddress.html#ipaddress.IPv4Address",
+    "text": "Construct an IPv4 address. An AddressValueError is raised if address is not a valid IPv4 address."
+  },
+  "ipaddress.NetmaskValueError": {
+    "url": "https://docs.python.org/3.12/library/ipaddress.html#ipaddress.IPv4Network",
+    "text": "An AddressValueError is raised if address is not a valid IPv4 address. A NetmaskValueError is raised if the mask is not valid for an IPv4 address."
+  },
+  "json.JSONDecodeError": {
+    "url": "https://docs.python.org/3.12/library/json.html#json.JSONDecoder.decode",
+    "text": "JSONDecodeError will be raised if the given JSON document is not valid."
+  },
+  "pickle.PickleError": {
+    "url": "https://docs.python.org/3.12/library/pickle.html#pickle.PickleError",
+    "text": "Common base class for the other pickling exceptions. It inherits from Exception."
+  },
+  "pickle.PicklingError": {
+    "url": "https://docs.python.org/3.12/library/pickle.html#pickle.PicklingError",
+    "text": "Error raised when an unpicklable object is encountered by Pickler. It inherits from PickleError. Refer to What can be pickled and unpickled? to learn what kinds of objects can be pickled."
+  },
+  "pickle.UnpicklingError": {
+    "url": "https://docs.python.org/3.12/library/pickle.html#pickle.UnpicklingError",
+    "text": "Error raised when there is a problem unpickling an object, such as a data corruption or a security violation. It inherits from PickleError. Note that other exceptions may also be raised during unpickling, including (but not necessarily limited to) AttributeError, EOFError, ImportError, and IndexError."
+  },
+  "re.error": {
+    "url": "https://docs.python.org/3.12/library/re.html#re.error",
+    "text": "Exception raised when a string passed to one of the functions here is not a valid regular expression (for example, it might contain unmatched parentheses) or when some other error occurs during compilation or matching. It is never an error if a string contains no match for a pattern. The error instance has the following additional attributes:"
+  },
+  "sqlite3.Warning": {
+    "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.Warning",
+    "text": "This exception is not currently raised by the sqlite3 module, but may be raised by applications using sqlite3, for example if a user-defined function truncates data while inserting. Warning is a subclass of Exception."
+  },
+  "sqlite3.Error": {
+    "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.Error",
+    "text": "The base class of the other exceptions in this module. Use this to catch all errors with one single except statement. Error is a subclass of Exception. If the exception originated from within the SQLite library, the following two attributes are added to the exception:"
+  },
+  "sqlite3.InterfaceError": {
+    "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.InterfaceError",
+    "text": "Exception raised for misuse of the low-level SQLite C API. In other words, if this exception is raised, it probably indicates a bug in the sqlite3 module. InterfaceError is a subclass of Error."
+  },
+  "sqlite3.DatabaseError": {
+    "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.DatabaseError",
+    "text": "Exception raised for errors that are related to the database. This serves as the base exception for several types of database errors. It is only raised implicitly through the specialised subclasses. DatabaseError is a subclass of Error."
+  },
+  "sqlite3.DataError": {
+    "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.DataError",
+    "text": "Exception raised for errors caused by problems with the processed data, like numeric values out of range, and strings which are too long. DataError is a subclass of DatabaseError."
+  },
+  "sqlite3.OperationalError": {
+    "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.OperationalError",
+    "text": "Exception raised for errors that are related to the database’s operation, and not necessarily under the control of the programmer. For example, the database path is not found, or a transaction could not be processed. OperationalError is a subclass of DatabaseError."
+  },
+  "sqlite3.IntegrityError": {
+    "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.IntegrityError",
+    "text": "Exception raised when the relational integrity of the database is affected, e.g. a foreign key check fails. It is a subclass of DatabaseError."
+  },
+  "sqlite3.InternalError": {
+    "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.InternalError",
+    "text": "Exception raised when SQLite encounters an internal error. If this is raised, it may indicate that there is a problem with the runtime SQLite library. InternalError is a subclass of DatabaseError."
+  },
+  "sqlite3.ProgrammingError": {
+    "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.ProgrammingError",
+    "text": "Exception raised for sqlite3 API programming errors, for example supplying the wrong number of bindings to a query, or trying to operate on a closed Connection. ProgrammingError is a subclass of DatabaseError."
+  },
+  "sqlite3.NotSupportedError": {
+    "url": "https://docs.python.org/3.12/library/sqlite3.html#sqlite3.NotSupportedError",
+    "text": "Exception raised in case a method or database API is not supported by the underlying SQLite library. For example, setting deterministic to True in create_function(), if the underlying SQLite library does not support deterministic functions. NotSupportedError is a subclass of DatabaseError."
+  },
+  "statistics.StatisticsError": {
+    "url": "https://docs.python.org/3.12/library/statistics.html#statistics.median",
+    "text": "Return the median (middle value) of numeric data, using the common “mean of middle two” method. If data is empty, StatisticsError is raised. data can be a sequence or iterable."
+  },
+  "struct.error": {
+    "url": "https://docs.python.org/3.12/library/struct.html#struct.unpack",
+    "text": "Unpack from the buffer buffer (presumably packed by pack(format, ...)) according to the format string format. The result is a tuple even if it contains exactly one item. The buffer’s size in bytes must match the size required by the format, as reflected by calcsize()."
+  },
+  "subprocess.SubprocessError": {
+    "url": "https://docs.python.org/3.12/library/subprocess.html#subprocess.SubprocessError",
+    "text": "Base class for all other exceptions from this module."
+  },
+  "subprocess.TimeoutExpired": {
+    "url": "https://docs.python.org/3.12/library/subprocess.html#subprocess.TimeoutExpired",
+    "text": "Subclass of SubprocessError, raised when a timeout expires while waiting for a child process."
+  },
+  "subprocess.CalledProcessError": {
+    "url": "https://docs.python.org/3.12/library/subprocess.html#subprocess.CalledProcessError",
+    "text": "Subclass of SubprocessError, raised when a process run by check_call(), check_output(), or run() (with check=True) returns a non-zero exit status."
+  },
+  "tarfile.TarError": {
+    "url": "https://docs.python.org/3.12/library/tarfile.html#tarfile.TarError",
+    "text": "Base class for all tarfile exceptions."
+  },
+  "tarfile.ReadError": {
+    "url": "https://docs.python.org/3.12/library/tarfile.html#tarfile.ReadError",
+    "text": "Is raised when a tar archive is opened, that either cannot be handled by the tarfile module or is somehow invalid."
+  },
+  "tarfile.CompressionError": {
+    "url": "https://docs.python.org/3.12/library/tarfile.html#tarfile.CompressionError",
+    "text": "Is raised when a compression method is not supported or when the data cannot be decoded properly."
+  },
+  "tarfile.StreamError": {
+    "url": "https://docs.python.org/3.12/library/tarfile.html#tarfile.StreamError",
+    "text": "Is raised for the limitations that are typical for stream-like TarFile objects."
+  },
+  "tarfile.ExtractError": {
+    "url": "https://docs.python.org/3.12/library/tarfile.html#tarfile.ExtractError",
+    "text": "Is raised for non-fatal errors when using TarFile.extract(), but only if TarFile.errorlevel== 2."
+  },
+  "tarfile.HeaderError": {
+    "url": "https://docs.python.org/3.12/library/tarfile.html#tarfile.HeaderError",
+    "text": "Is raised by TarInfo.frombuf() if the buffer it gets is invalid."
+  },
+  "tarfile.FilterError": {
+    "url": "https://docs.python.org/3.12/library/tarfile.html#tarfile.FilterError",
+    "text": "Base class for members refused by filters."
+  },
+  "tarfile.AbsolutePathError": {
+    "url": "https://docs.python.org/3.12/library/tarfile.html#tarfile.AbsolutePathError",
+    "text": "Raised to refuse extracting a member with an absolute path."
+  },
+  "tarfile.OutsideDestinationError": {
+    "url": "https://docs.python.org/3.12/library/tarfile.html#tarfile.OutsideDestinationError",
+    "text": "Raised to refuse extracting a member outside the destination directory."
+  },
+  "tarfile.SpecialFileError": {
+    "url": "https://docs.python.org/3.12/library/tarfile.html#tarfile.SpecialFileError",
+    "text": "Raised to refuse extracting a special file (e.g. a device or pipe)."
+  },
+  "tarfile.AbsoluteLinkError": {
+    "url": "https://docs.python.org/3.12/library/tarfile.html#tarfile.AbsoluteLinkError",
+    "text": "Raised to refuse extracting a symbolic link with an absolute path."
+  },
+  "tarfile.LinkOutsideDestinationError": {
+    "url": "https://docs.python.org/3.12/library/tarfile.html#tarfile.LinkOutsideDestinationError",
+    "text": "Raised to refuse extracting a symbolic link pointing outside the destination directory."
+  },
+  "tarfile.LinkFallbackError": {
+    "url": "https://docs.python.org/3.12/library/tarfile.html#tarfile.LinkFallbackError",
+    "text": "Raised to refuse emulating a link (hard or symbolic) by extracting another archive member, when that member would be rejected by the filter location. The exception that was raised to reject the replacement member is available as BaseException.__context__."
+  },
+  "zipfile.BadZipFile": {
+    "url": "https://docs.python.org/3.12/library/zipfile.html#zipfile.BadZipFile",
+    "text": "The error raised for bad ZIP files."
+  },
+  "zipfile.BadZipfile": {
+    "url": "https://docs.python.org/3.12/library/zipfile.html#zipfile.BadZipfile",
+    "text": "Alias of BadZipFile, for compatibility with older Python versions."
+  },
+  "zipfile.LargeZipFile": {
+    "url": "https://docs.python.org/3.12/library/zipfile.html#zipfile.LargeZipFile",
+    "text": "The error raised when a ZIP file would require ZIP64 functionality but that has not been enabled."
+  },
+  "httpx.HTTPError": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "Base class for RequestError and HTTPStatusError . Useful for try...except blocks when issuing a request, and then calling .raise_for_status() . For example: try : response = httpx . get ( \"https://www.example.com\" ) response . raise_for_status () except httpx . HTTPError as exc : print ( f \"HTTP Exception for {exc.request.url} - {exc}\" )"
+  },
+  "httpx.RequestError": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "Base class for all exceptions that may occur when issuing a .request() ."
+  },
+  "httpx.TransportError": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "Base class for all exceptions that occur at the level of the Transport API."
+  },
+  "httpx.TimeoutException": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "The base class for timeout errors. An operation has timed out."
+  },
+  "httpx.ConnectTimeout": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "Timed out while connecting to the host."
+  },
+  "httpx.ReadTimeout": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "Timed out while receiving data from the host."
+  },
+  "httpx.WriteTimeout": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "Timed out while sending data to the host."
+  },
+  "httpx.PoolTimeout": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "Timed out waiting to acquire a connection from the pool."
+  },
+  "httpx.NetworkError": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "The base class for network-related errors. An error occurred while interacting with the network."
+  },
+  "httpx.ConnectError": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "Failed to establish a connection."
+  },
+  "httpx.ReadError": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "Failed to receive data from the network."
+  },
+  "httpx.WriteError": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "Failed to send data through the network."
+  },
+  "httpx.CloseError": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "Failed to close a connection."
+  },
+  "httpx.ProtocolError": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "The protocol was violated."
+  },
+  "httpx.LocalProtocolError": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "A protocol was violated by the client. For example if the user instantiated a Request instance explicitly, failed to include the mandatory Host: header, and then issued it directly using client.send() ."
+  },
+  "httpx.RemoteProtocolError": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "The protocol was violated by the server. For example, returning malformed HTTP."
+  },
+  "httpx.ProxyError": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "An error occurred while establishing a proxy connection."
+  },
+  "httpx.UnsupportedProtocol": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "Attempted to make a request to an unsupported protocol. For example issuing a request to ftp://www.example.com ."
+  },
+  "httpx.DecodingError": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "Decoding of the response failed, due to a malformed encoding."
+  },
+  "httpx.TooManyRedirects": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "Too many redirects."
+  },
+  "httpx.HTTPStatusError": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "The response had an error HTTP status of 4xx or 5xx. May be raised when calling response.raise_for_status()"
+  },
+  "httpx.InvalidURL": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "URL is improperly formed or cannot be parsed."
+  },
+  "httpx.CookieConflict": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "Attempted to lookup a cookie by name, but multiple cookies existed. Can occur when calling response.cookies.get(...) ."
+  },
+  "httpx.StreamError": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "The base class for stream exceptions. The developer made an error in accessing the request stream in an invalid way."
+  },
+  "httpx.StreamConsumed": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "Attempted to read or stream content, but the content has already been streamed."
+  },
+  "httpx.StreamClosed": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "Attempted to read or stream response content, but the request has been closed."
+  },
+  "httpx.ResponseNotRead": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "Attempted to access streaming response content, without having called read() ."
+  },
+  "httpx.RequestNotRead": {
+    "url": "https://www.python-httpx.org/exceptions/",
+    "text": "Attempted to access streaming request content, without having called read() ."
+  }
+}

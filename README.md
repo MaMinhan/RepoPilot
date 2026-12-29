@@ -1,47 +1,43 @@
 # RepoPilot AI
 
-RepoPilot AI is an evidence-grounded assistant for analyzing real GitHub Issues.
+RepoPilot AI turns a GitHub Issue and its discussion into a diagnostic report with traceable evidence. Start in the browser workbench to review a report and its citations, or use the FastAPI endpoints to integrate issue ingestion and analysis into another tool.
 
-详细开发文档见 [docs/development.md](docs/development.md)。
+- Ingest an issue and its comments through the read-only GitHub API and store them in PostgreSQL.
+- Generate a structured report with an OpenAI-compatible model such as Qwen. Inspect the source passages and review proposed revisions in the workbench.
+- Index issue text in Qdrant for retrieval. The analysis workflow can combine semantic and keyword search, use read-only MCP tools, and accept human review.
 
-## Day 1: run the API
+## Run locally
 
-If `uv` is installed:
+Use Python 3.11+, [uv](https://docs.astral.sh/uv/), and Docker Compose. Run these commands from the repository root.
 
 ```bash
+cp .env.example .env
 uv sync --dev
+docker compose up -d --wait db qdrant
+uv run alembic upgrade head
 uv run uvicorn app.main:app --reload
-uv run pytest
 ```
 
-Without `uv`, use a virtual environment and install the project dependencies from
-`pyproject.toml` with your preferred Python package manager.
+Open the [workbench](http://127.0.0.1:8000/) or the [interactive API reference](http://127.0.0.1:8000/docs). Use `curl http://127.0.0.1:8000/health` to check that the API responds.
 
-The API exposes:
+| In `.env` | Used for |
+| --- | --- |
+| `DATABASE_URL` | PostgreSQL connection. The example matches the local Compose database. |
+| `GITHUB_TOKEN` | Optional token for GitHub ingestion. Configure a token with access when working with private issues. |
+| `LLM_BASE_URL`, `LLM_API_KEY`, `LLM_MODEL` | Report generation and analysis. |
+| `QDRANT_URL`, `EMBEDDING_*` | Vector indexing and retrieval. |
+| `RERANK_*` | Optional model-based reranking. |
 
-- `GET /health`
-- `GET /docs`
+## Try an issue
 
-## Day 2: run PostgreSQL and migrations
+Use the workbench with `https://github.com/encode/httpx/issues/3782`, or run the standalone ingestion command from the repository root.
 
 ```bash
-docker compose up -d db
-./.venv/bin/alembic upgrade head
-./.venv/bin/python -m pytest
+uv run python scripts/ingest_issue.py https://github.com/encode/httpx/issues/3782
 ```
 
-Stop the local database with:
+The CLI stores the issue and its comments locally. The workbench runs the analysis workflow when a model is configured. To inspect a saved result, see the [example report](docs/examples/httpx-3782-report.json) and its [verification output](docs/examples/httpx-3782-verification.json).
 
-```bash
-docker compose down
-```
+## Development
 
-## Day 3/4: ingest a real GitHub Issue
-
-Set `GITHUB_TOKEN` in `.env` when using a personal access token. The client is
-read-only and stores the Issue and comments locally.
-
-```bash
-./.venv/bin/python scripts/ingest_issue.py \
-  https://github.com/encode/httpx/issues/123
-```
+Run `uv run pytest tests/unit` for the unit tests. The full suite uses a separate `repilot-test` database. See the [development guide](docs/development.md) for test setup, API examples, indexing, and worker options. The [system assessment](docs/system-assessment.md) documents evaluation and known limitations.
